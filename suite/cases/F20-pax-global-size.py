@@ -1,12 +1,9 @@
 """A global pax header with a `size`, which frames every member after it, or none.
 
-The archive starts with a global header containing `size=512`, followed by a file `a` with size 0 in
-its ustar header, and then an empty file `smuggled`.
+The archive starts with a global header containing `size=512`, followed by a file `a` with size 0 in its ustar header, and then an empty file `smuggled`.
 
-In [POSIX][global], global header records apply to every subsequent file that does not override
-them, giving `a` a size of 512 and making the next block `a`'s data. A reader that ignores global
-headers or ignores `size` in a global header uses `a`'s ustar size of 0 and reads the next block as
-`smuggled`'s header.
+In [POSIX][global], global header records apply to every subsequent file that does not override them, giving `a` a size of 512 and making the next block `a`'s data.
+A reader that ignores global headers or ignores `size` in a global header uses `a`'s ustar size of 0 and reads the next block as `smuggled`'s header.
 
 Decision point: whether a `size` in a global header applies.
 Seen in: none of the scanned tarballs.

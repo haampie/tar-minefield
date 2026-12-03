@@ -15,7 +15,8 @@ explains the case: first what is in the archive, in a paragraph that cites nothi
 decision point where implementations differ, where the scans saw it, and what implementations do
 with it. Where it relies on a sentence of POSIX, it links words to it as `[words][key]`, by its key
 in contrib/citations.py, which the site makes a link; in archives/, they are the words alone. It
-stands on its own: other cases are named only in its `See also:` lines.
+stands on its own: other cases are named only in its `See also:` lines. Docstrings use one sentence
+per line so diffs stay local, and are wrapped to 100 columns when written to `archives/*.txt`.
 
 It needs nothing outside suite/ but the Python standard library.
 """
@@ -64,6 +65,33 @@ def plain(text):
     return re.sub(r"\[([^\[\]]+)\]\[[a-z0-9-]+\]", r"\1", text)
 
 
+def wrap_line(text, width=100):
+    """Wrap one paragraph to width columns without breaking or collapsing spaces inside `code`."""
+    tokens = re.findall(r"(?:`[^`]*`|\S)+", text)
+    lines, cur = [], ""
+    for tok in tokens:
+        if not cur:
+            cur = tok
+        elif len(cur) + 1 + len(tok) <= width:
+            cur += " " + tok
+        else:
+            lines.append(cur)
+            cur = tok
+    if cur:
+        lines.append(cur)
+    return "\n".join(lines)
+
+
+def wrap(text, width=100):
+    """Wrap paragraphs and labelled lines of plain docstring text to width columns."""
+    out_blocks = []
+    for block in re.split(r"\n[ \t]*\n", text.strip()):
+        sub = re.sub(r"\n(Decision point|Seen in|See also):", r"\n\n\1:", block)
+        items = [" ".join(item.strip().split("\n")) for item in sub.split("\n\n")]
+        out_blocks.append("\n".join(wrap_line(item, width) for item in items))
+    return "\n\n".join(out_blocks)
+
+
 def generate():
     """{file name: bytes} of every case."""
     files, ids = {}, {}
@@ -92,7 +120,7 @@ def generate():
         }
         if module.VERDICT != "reject":
             expected["tree"] = tree(module.TREE)
-        header = f"{case}: {VERDICTS[module.VERDICT]}\n\n{plain(module.__doc__.strip())}\n\n"
+        header = f"{case}: {VERDICTS[module.VERDICT]}\n\n{wrap(plain(module.__doc__.strip()))}\n\n"
         files[f"{case}.tar"] = archive.bytes()
         files[f"{case}.txt"] = (header + archive.dump()).encode()
         files[f"{case}.svg"] = block_map(

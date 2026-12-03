@@ -1,14 +1,11 @@
 """An empty `size` in a global pax header: does it delete the size of every later member, or set it?
 
-The archive has a global header (typeflag `g`) with the single record `size=`, followed by a file
-`a` with size 512 in its ustar header, and then an empty file `smuggled`.
+The archive has a global header (typeflag `g`) with the single record `size=`, followed by a file `a` with size 512 in its ustar header, and then an empty file `smuggled`.
 
-Under [POSIX][empty-value], an empty pax value deletes any header field of the same name, and a
-global header value [applies][global] to all subsequent files. Read as deleting `a`'s size field
-(whose ustar value is then [ignored][corresponding]), `size=` leaves `a` without a size. Read as
-[assigning][g-assigned] an empty size to `a`, it gives size 0 (so `smuggled` is extracted as a
-member). Read as clearing only an earlier global `size`, it leaves `a`'s ustar size of 512 intact
-(consuming `smuggled`'s header as `a`'s data).
+Under [POSIX][empty-value], an empty pax value deletes any header field of the same name, and a global header value [applies][global] to all subsequent files.
+Read as deleting `a`'s size field (whose ustar value is then [ignored][corresponding]), `size=` leaves `a` without a size.
+Read as [assigning][g-assigned] an empty size to `a`, it gives size 0 (so `smuggled` is extracted as a member).
+Read as clearing only an earlier global `size`, it leaves `a`'s ustar size of 512 intact (consuming `smuggled`'s header as `a`'s data).
 
 Decision point: what an empty size in a global header deletes.
 Seen in: none of the scanned tarballs.

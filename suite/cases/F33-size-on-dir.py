@@ -1,16 +1,13 @@
 """A size in the header of a directory, which takes the next header for its data.
 
-The archive has a directory `dir/` with a size field of 512, followed by an empty file
-`dir/smuggled`.
+The archive has a directory `dir/` with a size field of 512, followed by an empty file `dir/smuggled`.
 
-Under [POSIX][no-data], directories do not store data blocks regardless of size, so the next block
-is `dir/smuggled`'s header. A reader that honors a non-zero size on a directory consumes that block
-as the directory's data and extracts only `dir/`.
+Under [POSIX][no-data], directories do not store data blocks regardless of size, so the next block is `dir/smuggled`'s header.
+A reader that honors a non-zero size on a directory consumes that block as the directory's data and extracts only `dir/`.
 
 Decision point: whether the size in the header of a directory applies.
 Seen in: none of the scanned tarballs.
-See also: F15, a pax `size` on a directory, and F34, a size in the header of a hardlink, which are
-rejected as well.
+See also: F15, a pax `size` on a directory, and F34, a size in the header of a hardlink, which are rejected as well.
 """
 
 VERDICT = "reject"

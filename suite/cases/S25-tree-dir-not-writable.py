@@ -2,10 +2,9 @@
 
 The archive has a directory `d/` with mode 555, followed by a file `d/f`.
 
-Archiving a read-only directory with `tar cf x.tar d` writes the directory header (with mode 555)
-before the files inside it. An unprivileged reader that applies mode 555 immediately upon creating
-`d` cannot create `d/f`. As the [POSIX rationale][dir-permissions] notes, an extractor should create
-directories with write permission and defer applying their archived modes until extraction finishes.
+Archiving a read-only directory with `tar cf x.tar d` writes the directory header (with mode 555) before the files inside it.
+An unprivileged reader that applies mode 555 immediately upon creating `d` cannot create `d/f`.
+As the [POSIX rationale][dir-permissions] notes, an extractor should create directories with write permission and defer applying their archived modes until extraction finishes.
 Directory modes are not part of the expected tree, which consists of `d` and `d/f`.
 
 Seen in: not measured, as the scanner does not record directory modes.

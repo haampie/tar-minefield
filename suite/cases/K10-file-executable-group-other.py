@@ -2,10 +2,9 @@
 
 The archive has two files: `g` with mode 654, and `o` with mode 645.
 
-The [mode][mode] field has separate execute bits for the file's owner, its group, and others. In the
-expected tree, a file counts as executable only when the owner execute bit is set, so neither `g`
-nor `o` is executable. A reader that checks whether any of the three execute bits is set makes both
-files executable for the owner.
+The [mode][mode] field has separate execute bits for the file's owner, its group, and others.
+In the expected tree, a file counts as executable only when the owner execute bit is set, so neither `g` nor `o` is executable.
+A reader that checks whether any of the three execute bits is set makes both files executable for the owner.
 
 Seen in: not measured, as the scanner does not record file modes.
 See also: K09, an executable file.

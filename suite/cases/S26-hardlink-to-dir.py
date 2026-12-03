@@ -2,13 +2,9 @@
 
 The archive has a directory `d`, a file `d/f`, and a hardlink `h` to `d`.
 
-In [POSIX][hardlink], a hardlink refers to a previously archived file of any type, including a
-directory. However, `link()` on a directory [fails on most systems][link-dir], and when a hardlink
-cannot be created, the extractor must either [report an error][link-error] or [restore the data from
-the original file][restore]. Readers handle `h` in five ways: create an empty directory `h` matching
-the target's kind, recursively copy `d` so that the tree also contains `h/f`, fall back to creating
-an empty regular file `h`, skip the uncreatable hardlink and extract only `d` and `d/f`, or report
-an error.
+In [POSIX][hardlink], a hardlink refers to a previously archived file of any type, including a directory.
+However, `link()` on a directory [fails on most systems][link-dir], and when a hardlink cannot be created, the extractor must either [report an error][link-error] or [restore the data from the original file][restore].
+Readers handle `h` in five ways: create an empty directory `h` matching the target's kind, recursively copy `d` so that the tree also contains `h/f`, fall back to creating an empty regular file `h`, skip the uncreatable hardlink and extract only `d` and `d/f`, or report an error.
 
 Decision point: how a reader handles a hardlink to a directory.
 Seen in: none of the scanned tarballs.

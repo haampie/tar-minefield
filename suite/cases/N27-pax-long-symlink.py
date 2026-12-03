@@ -1,11 +1,9 @@
 """A symlink with a long name and a long target, in a pax `path` and `linkpath` respectively.
 
-The archive has a file whose pax `path` is 120 `t`s, followed by a symlink whose pax header sets
-`path` to 120 `l`s and `linkpath` to 120 `t`s. Their ustar fields hold the first 100 bytes of each
-name.
+The archive has a file whose pax `path` is 120 `t`s, followed by a symlink whose pax header sets `path` to 120 `l`s and `linkpath` to 120 `t`s.
+Their ustar fields hold the first 100 bytes of each name.
 
-In [POSIX][corresponding], pax records override the corresponding ustar fields, so the symlink is
-named with 120 `l`s and points to the file of 120 `t`s.
+In [POSIX][corresponding], pax records override the corresponding ustar fields, so the symlink is named with 120 `l`s and points to the file of 120 `t`s.
 
 Seen in: gnome-software 49.3.
 """

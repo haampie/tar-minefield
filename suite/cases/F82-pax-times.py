@@ -1,11 +1,9 @@
 """Subsecond `mtime`, `atime` and `ctime` records in a pax header, as written by GNU tar.
 
-The archive has a file `a` whose pax header sets `mtime=1700000000.123456789`, `atime=1700000001.5`
-and `ctime=1700000002.000000001`.
+The archive has a file `a` whose pax header sets `mtime=1700000000.123456789`, `atime=1700000001.5` and `ctime=1700000002.000000001`.
 
-In POSIX, `mtime` and `atime` are [decimal seconds since the Epoch][time-decimal] with an optional
-fractional part. Although POSIX removed `ctime` in 2004, GNU tar still writes `atime` and `ctime` in
-pax archives for every member, plus `mtime` whenever the modification time has a subsecond fraction.
+In POSIX, `mtime` and `atime` are [decimal seconds since the Epoch][time-decimal] with an optional fractional part.
+Although POSIX removed `ctime` in 2004, GNU tar still writes `atime` and `ctime` in pax archives for every member, plus `mtime` whenever the modification time has a subsecond fraction.
 Timestamps are not part of the extracted tree.
 
 Seen in: hundreds of tarballs created by GNU tar in pax format.

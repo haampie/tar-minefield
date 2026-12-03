@@ -2,9 +2,9 @@
 
 The archive has a file `a`, a pax header with `path=renamed`, and then the end-of-archive marker.
 
-In [POSIX][extended], a pax extended header describes the file that follows it. Here the archive
-ends instead, as if truncated right before its last member. A reader either discards the dangling
-pax header and extracts `a`, or reports an error.
+In [POSIX][extended], a pax extended header describes the file that follows it.
+Here the archive ends instead, as if truncated right before its last member.
+A reader either discards the dangling pax header and extracts `a`, or reports an error.
 
 Decision point: whether a trailing extended header with no member is an error.
 Seen in: none of the scanned tarballs.

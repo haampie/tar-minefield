@@ -3,9 +3,8 @@
 The archive has two files: `r` with mode 644, and `x`, a shell script with mode 755.
 
 The [mode][mode] field stores a file's permission bits, including whether its owner may execute it.
-Because scripts and binaries cannot run without that bit, the expected tree records whether each
-file is executable: `x` is executable and `r` is not. A reader that ignores the mode field and
-creates all files with default permissions leaves `x` non-executable.
+Because scripts and binaries cannot run without that bit, the expected tree records whether each file is executable: `x` is executable and `r` is not.
+A reader that ignores the mode field and creates all files with default permissions leaves `x` non-executable.
 
 Seen in: tarballs containing scripts or binaries, such as `configure`.
 """
