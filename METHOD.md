@@ -249,14 +249,18 @@ costs. The tolerated cases are:
 - a pax `size` that disagrees with the header's, when the pax size frames the member, as POSIX
   says. A strict parser may reject a header whose size field has room for the size but gives
   another, but must not take the header's size.
+- duplicate regular files of the same path (seen in 87 scanned tarballs, most with identical copies,
+  and a few with differing copies such as fish 4.7.1 and logstash 8.15.2), where the last copy
+  overwrites earlier ones. POSIX's output rule does not explicitly require overwriting, but `-a`
+  with `-u`, `-n` and `-k` presuppose last-wins extraction, and traditional extractors follow that
+  convention. A strict extractor may still reject duplicate paths altogether (for example, by
+  opening files with `O_CREAT | O_EXCL | O_NOFOLLOW` to simplify safe extraction). Overwriting a
+  file targeted by an earlier hardlink is rejected, since implementations disagree on whether it is
+  overwritten in place or replaced.
 
 Everything else in the catalogue is rejected. [POSIX](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_01:~:text=there%20shall%20be%20two%20512%2Dbyte%20blocks%20filled%20with%20binary%20zeros) requires two zero blocks at the end of an
 archive: a tar file that ends with a single zero block is rejected, although most implementations
-extract it. Duplicate files are rejected even where their copies are identical, as
-they are in most tarballs that have them: in some, a file was changed and appended again, so that
-implementations that keep the first copy and those that keep the last extract different trees. In
-fish 4.7.1, `Cargo.toml` and `Cargo.lock` are appended again without their last newline; in
-logstash 8.15.2, `build.rb` is a license header first and the build's date and commit last.
+extract it.
 
 ## Platform-specific failures
 

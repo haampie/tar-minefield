@@ -2,17 +2,21 @@
 
 The archive has two files named `a`, with the same contents.
 
-Whichever copy is kept, the tree is the same.
-But an extractor that streams the archive cannot know, when it writes the first copy, whether a later one is the same: a duplicate with the same contents and one with other contents look alike until the end.
+Whether an extractor keeps the first copy or overwrites it with the second, the extracted tree is the same.
+This is the common form of duplicate files in release tarballs, where a file is accidentally archived twice.
+A strict extractor may reject any repeated path even if the contents are identical.
 
-Decision point: which of two members of one path is the file.
+Decision point: whether a repeated regular file is accepted or rejected.
 Seen in: tarballs of `cabal sdist`, such as string-conversions 0.4.0.1 and multipart 0.2.1.
 See also: S07, the same file twice, with different contents.
 """
 
-VERDICT = "reject"
+F = lambda path, contents: {"path": path, "kind": "file", "contents": contents, "executable": False}
+
+VERDICT = "tolerate"
 ID = "S09"
-FEATURES = ['tree.duplicate.file-file']
+FEATURES = ["tree.duplicate.file-file"]
+TREE = [F("a", b"same\n")]
 
 
 def build(a):

@@ -186,6 +186,8 @@ STRICT = [
     ("hardlink.mode-differs", "order and state",
      "a hardlink whose mode is executable and whose target's is not, or the reverse: one file "
      "with two modes"),
+    ("hardlink.target-overwritten", "order and state",
+     "a file targeted by an earlier hardlink, written again: overwritten in place or replaced"),
     ("hardlink.*", "order and state", "a hardlink to a later member, no member, or a misspelling"),
     ("pax-global.*", "framing",
      "records of a global header that implementations may split differently"),
@@ -265,6 +267,7 @@ DEFAULT = [
      "a comment is ignored, so a reader need not decode it to check its encoding"),
     ("pax.newline-in-value.SCHILY.xattr.*", "accept", "xattrs are not extracted"),
     ("pax.newline-in-value.LIBARCHIVE.xattr.*", "accept", "xattrs are not extracted"),
+    ("tree.duplicate.file-file", "accept", "later copies overwrite earlier ones"),
 ]
 
 @functools.cache
@@ -418,6 +421,8 @@ def may_have_later_2(r):
     if kinds.get("hardlink"):
         if kinds.get("file"):
             may.add("hardlink.mode-differs")
+        if "tree.duplicate.file-file" in features:
+            may.add("hardlink.target-overwritten")
         if any(f == "hardlink.target-spelled-differently" or f == "name.dot-component"
                or f.startswith("name.trailing-slash-on-") for f in features):
             may.add("hardlink.target-trailing-slash")
@@ -432,7 +437,8 @@ LATER_2 = (["type.fifo", "type.chardev", "type.blockdev", "end.unpadded", "pax.m
             "pax.size-repeated", "pax-global.size-repeated", "pax.nul-in-key",
             "pax-global.nul-in-key", "number.chksum.leading-nul", "number.chksum.gap-in-digits",
             "number.chksum.invalid-character", "extended.name-dotdot", "name.trailing-dot-on-*",
-            "hardlink.target-trailing-slash", "hardlink.mode-differs"]
+            "hardlink.target-trailing-slash", "hardlink.mode-differs",
+            "hardlink.target-overwritten"]
            + [f"tree.duplicate.dir-{k}" for k in ("file", "hardlink", "symlink") + tarscan.SPECIAL])
 LATER = ["format.pax-after-v7", "linkname.not-utf8", "name.dot-on-*", "hardlink.absolute"] + LATER_2
 UNREPORTED = {

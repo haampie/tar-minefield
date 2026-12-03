@@ -553,7 +553,8 @@ def policy(info, features):
     if info["verdict"] == "accept":
         reasons = list(dict.fromkeys(inline(strict.classify(f)[2]) for f in features))
         return "accepts it" + (", as it allows " + " and ".join(reasons) if reasons else "")
-    rules = dict.fromkeys((how, inline(why)) for _, how, why in map(strict.default_rule, features))
+    rules = dict.fromkeys((how, inline(why))
+                          for _, how, why in map(strict.default_rule, info["features"]))
     return "; ".join(f"{how}s it: {why}" for how, why in rules)
 
 

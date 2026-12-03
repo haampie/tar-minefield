@@ -446,6 +446,7 @@ class Scanner:
         self.pending = []  # extended headers for the next member, as (type, data, name)
         self.paths = {}  # normalized path -> kind
         self.modes = {}  # normalized path of a file -> its mode
+        self.hardlinked = set()  # normalized paths of files targeted by an earlier hardlink
         self.raw_names = set()
         self.implied = set()
         self.nfc = {}
@@ -812,6 +813,8 @@ class Scanner:
                 break
         if key in self.paths:
             features.add(f"tree.duplicate.{self.paths[key]}-{kind}")
+            if kind == "file" and key in self.hardlinked:
+                features.add("hardlink.target-overwritten")
         elif kind == "dir" and key in self.implied:
             features.add("tree.dir-after-contents")
         elif key in self.implied:
@@ -828,6 +831,8 @@ class Scanner:
                 target_kind = self.paths[target]
                 if target_kind != "file":
                     features.add(f"hardlink.to-{target_kind}")
+                else:
+                    self.hardlinked.add(target)
                 if linkname not in self.raw_names:
                     features.add("hardlink.target-spelled-differently")
                 # a path that ends in a slash, or in `/.`, resolves to a directory only
