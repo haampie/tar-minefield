@@ -172,6 +172,12 @@ SENTENCES = {
     "fifo-size": (USTAR, "for type 6, the size field shall be ignored when reading"),
     "globexthdr-name": (OPTIONS, "If no -o globexthdr.name=string is specified, pax shall use the "
                                  "following default value"),
+    "update-append": (OPTIONS, "an archive file member with the same name as a file in the file "
+                               "system shall be superseded if the file is newer than the archive "
+                               "member. If -a is also specified, this is accomplished by appending "
+                               "to the archive"),
+    "no-overwrite": (OPTIONS, "Prevent the overwriting of existing files"),
+    "first-match": (OPTIONS, "Select the first archive member that matches each pattern operand"),
     # Sentences of other pages, as (page, section or None, sentence)
     "slashes": (DEFINITIONS, "tag_03_254", "Multiple successive <slash> characters are considered "
                                            "to be the same as one <slash>"),

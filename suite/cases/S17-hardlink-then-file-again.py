@@ -8,13 +8,13 @@ Overwriting `a` in place leaves `a` and `b` one file, so `b` contains `second`; 
 In either case `a` contains `second`.
 
 Decision point: whether a file is overwritten in place or replaced.
-Seen in: 87 of the scanned tarballs have the same file twice, but none of them has a hardlink.
+Seen in: none of the scanned tarballs (87 have the same file twice, but none of those has a hardlink).
 See also: S07, the same file twice with different contents, and S15, a file, then a hardlink of the same name.
 """
 
 VERDICT = "reject"
 ID = "S17"
-FEATURES = ["tree.duplicate.file-file"]
+FEATURES = ["hardlink.target-overwritten"]
 
 
 def build(a):
