@@ -4,7 +4,7 @@ The archive has a file `a` with GNU magic whose uid and gid fields encode 300000
 
 A user or group ID above 2097151 overflows a 7-digit octal field.
 The pax format stores large IDs in [extended header records][uid-large], whereas GNU tar encodes them in base-256, just like file sizes of 8 GiB or more.
-Because ownership is not part of the extracted tree, a reader need not use these values, and every implementation must extract `a`.
+Because ownership is not part of the extracted tree, a reader need not use these values.
 
 Seen in: 214 of the scanned tarballs.
 See also: F56, a size in base-256.

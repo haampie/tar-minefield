@@ -1,14 +1,12 @@
 """A size of 512 in base-256.
 
-The archive has a file `a` of 512 bytes, whose size field is in base-256: the byte `0x80`, followed by 512 as a binary number.
+The archive has a 512-byte file `a` whose size field uses GNU base-256 encoding: a leading `0x80` byte followed by 512 as an 11-byte big-endian integer.
 
-Sizes of 8 GiB and over do not fit in the 11 octal digits of the size field.
-In pax, they are written in a `size` record.
-In GNU's format, they are written in base-256.
-The first byte of the field, `0x80`, tells it apart from octal.
-In [POSIX][zero-filled], numeric fields are octal, so base-256 is an extension.
-This case is tolerated because it has one reading, here 512: a reader that does not support base-256 cannot take it for octal.
-It is a small instance of the base-256 sizes of large files, which no case can contain.
+File sizes of 8 GiB or more overflow the 11-digit octal size field.
+In pax, they go in a `size` record; in GNU's format, they are encoded in base-256, marked by `0x80` in the first byte.
+Base-256 is an extension: [POSIX][zero-filled] numeric fields are octal, and a reader without base-256 support cannot mistake `0x80` for octal.
+The default policy tolerates this case because it has only one reading (512).
+It stands in for 8 GiB+ files that would be too large for a test archive.
 
 Seen in: none of the scanned tarballs.
 See also: F29 and F30, a negative size and a size past 64 bits, in base-256.

@@ -4,7 +4,7 @@ The archive has a file `a` with size 512 in its ustar header and `size=0` in its
 
 In [POSIX][size-override], a pax `size` record overrides the ustar size field; this is how files over 8 GiB, which do not fit in the ustar field, are archived, and writers place various placeholder values in the ustar field.
 A compliant reader uses the pax size of 0 and reads the next block as `smuggled`'s header.
-A reader that uses the ustar size or does not support pax consumes that block as `a`'s data—the vulnerability in CVE-2025-62518 (astral-tokio-tar before 0.5.6 and tokio-tar).
+A reader that uses the ustar size or does not support pax consumes that block as `a`'s data (the bug in CVE-2025-62518, in astral-tokio-tar before 0.5.6 and tokio-tar).
 Because POSIX requires [ignoring][corresponding] the ustar size when a pax `size` is present, the default policy tolerates this archive.
 A stricter parser may still reject a small file whose pax and ustar sizes disagree, provided it never extracts `a` with 512 bytes.
 

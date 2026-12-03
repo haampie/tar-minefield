@@ -1,6 +1,6 @@
 """A global `path`, then a global header that removes it with an empty value.
 
-The archive has a global header with `path=global-name`, then a second global header with an empty `path=`, then a file whose header has the name `a`.
+The archive has a global header with `path=global-name`, a second global header with an empty `path=`, and a file whose ustar header gives the name `a`.
 
 In [POSIX][global], the first applies to every later member, and the second [deletes][empty-value] it again, so the file after them keeps the name in its header, `a`.
 In POSIX, the global value is deleted by name; whether the deletion also reaches the name in the header, as for an empty `path` in an extended header, is left open.

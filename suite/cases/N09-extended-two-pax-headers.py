@@ -1,9 +1,8 @@
 """Two pax extended headers for one member, with different paths.
 
-The archive has two `x` headers, with `path=first` and `path=second`, then the member, whose header has the name `header-name`.
+The archive has two `x` headers (`path=first` and `path=second`), followed by a file whose ustar header gives the name `header-name`.
 
-[POSIX][last-wins] settles conflicting records within one extended header, where the last one wins, but two extended headers for one file break the [sequence][sequence] that POSIX describes, and it does not say how to read them.
-This case is ambiguous because the name is `first`, `second`, or the header's own.
+In [POSIX][last-wins], conflicting records within a single extended header are resolved by taking the last one, but two extended headers for one file break the [sequence][sequence] that POSIX describes, and the standard does not say how to handle them: the name may be `first`, `second`, or `header-name`.
 
 Decision point: which of two extended headers of one kind applies.
 Seen in: none of the scanned tarballs.

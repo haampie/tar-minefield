@@ -1,10 +1,9 @@
 r"""A pax extended header without magic: a header, or a file?
 
-The archive has a header of typeflag `x`, without magic or version, whose data is the record `path=renamed`, then a file whose header has the POSIX magic and the name `header-name`.
+The archive has a header of typeflag `x`, with no magic or version, whose payload is the record `path=renamed`, followed by a file with POSIX magic and the ustar name `header-name`.
 
-In POSIX, ustar and pax headers have the [magic][magic] `"ustar\0"`.
-This header has typeflag `x` but no magic.
-This case is ambiguous because the file is `renamed` if the header is parsed as an extended header, and `header-name` if it is not.
+In POSIX, ustar and pax headers carry the [magic][magic] `"ustar\0"`.
+Without magic on the `x` header, a reader that parses it as an extended header extracts `renamed`, while one that does not extracts `header-name`.
 
 Decision point: whether a header without magic may be an extended header.
 Seen in: none of the scanned tarballs.

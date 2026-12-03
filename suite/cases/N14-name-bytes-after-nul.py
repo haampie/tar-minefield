@@ -5,7 +5,7 @@ The archive has one file whose name field contains `a`, followed by a NUL, follo
 In [POSIX][name-nul], a name ends at its first NUL, so the name is `a`.
 Copied as a whole, the field is `a` as a C string, which ends at the first NUL, but `a\0b` in languages whose strings can contain a NUL, and creating the file then fails.
 
-The bytes after the NUL have no meaning and no writer puts them there (none of the scanned tarballs has them), so a strict parser rejects them rather than guess what they are for.
+Normal writers zero-fill the rest of the field (none of the scanned tarballs has trailing bytes here), so a strict parser rejects trailing bytes after the NUL.
 
 Decision point: where a name ends.
 Seen in: none of the scanned tarballs.

@@ -1,9 +1,9 @@
 """A hardlink with an empty target.
 
-The archive has a file `a`, then a hardlink `link` whose linkname field is empty.
+The archive has a file `a`, followed by a hardlink `link` with an empty linkname field.
 
-In [POSIX][hardlink], the target of a hardlink is a file previously archived, which the archive does not have, so the link has nothing to link to.
-Read leniently, the link is skipped instead.
+In [POSIX][hardlink], a hardlink targets a previously archived file, and the empty linkname does not name one, so there is nothing to link to.
+Lenient readers skip the link instead.
 
 Decision point: what a hardlink to the empty name does.
 Seen in: none of the scanned tarballs.

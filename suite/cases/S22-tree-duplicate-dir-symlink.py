@@ -3,10 +3,7 @@
 The archive has a file `b`, a directory `a/`, and a symlink `a` to `b`.
 
 In [POSIX][file-type], each member is extracted with its archived file type, and `symlink()` [fails if the destination path already exists][symlink-exists].
-A reader that removes the empty directory before creating the symlink extracts `a` as a symlink.
-A reader that keeps the directory and skips the symlink leaves `a/` and `b`.
-A reader that places the symlink inside an existing directory of the same name, as `ln -s b a` does, creates `a/b`.
-Other readers report an error.
+A reader that removes the empty directory before creating the symlink extracts `a` as a symlink; one that keeps the directory and skips the symlink leaves `a/` and `b`; one that places the symlink inside the existing directory (as `ln -s b a` does) creates `a/b`.
 
 Decision point: how a reader handles a symlink at the path of an existing directory.
 Seen in: none of the scanned tarballs has a symlink at the path of an explicit directory member.

@@ -5,8 +5,7 @@ The archive has a file `a/f`, followed by a file `a`, with no directory member f
 Extracting `a/f` requires [creating the parent directory][intermediate] `a`.
 The next member is a regular file at the same path `a`.
 In [POSIX][file-type], each member is extracted with its archived file type and existing files [may be overwritten][overwritten], but POSIX does not say whether a regular file can replace a non-empty directory.
-A reader that removes the directory to extract the file leaves only the file `a`, losing `a/f`.
-A reader that keeps the directory and ignores the conflicting file leaves `a/f`, while other readers report an error.
+Removing the directory to extract the file leaves only `a` (losing `a/f`), whereas keeping the directory and skipping the conflicting file leaves `a/f`.
 
 Decision point: whether a regular file replaces a non-empty directory.
 Seen in: not measured, as earlier scanner versions only compared explicit member names, and `a` is an implicit directory.

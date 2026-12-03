@@ -2,10 +2,8 @@
 
 The archive has a file `a`, a header for a 512-byte file `b` with an invalid checksum of 0, a 512-byte block (`b`'s data) that forms a valid header for an empty file `smuggled`, and finally a file `c`.
 
-In POSIX, a header's [checksum][checksum-sum] is the sum of its bytes, and the behavior on a checksum mismatch is unspecified.
-A reader that treats a bad header as the end of the archive stops and extracts only `a`.
-A reader that scans forward for the next block with a valid checksum lands on `smuggled` and extracts `a`, `smuggled` and `c`.
-A reader that does not verify checksums extracts `a`, `b` and `c`.
+In POSIX, a header's [checksum][checksum-sum] is the sum of its bytes, and the behavior on a mismatch is unspecified.
+A reader that stops at the bad header extracts only `a`; one that scans forward to the next block with a valid checksum (`smuggled`'s header) extracts `a`, `smuggled` and `c`; one that does not verify checksums extracts `a`, `b` and `c`.
 
 Decision point: what a reader does after a header whose checksum is wrong.
 Seen in: none of the scanned tarballs.

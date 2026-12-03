@@ -1,9 +1,8 @@
 """A pax `path` and a GNU long name for one member, and a third name in its header.
 
-The archive has a GNU long name `from-gnu`, then a pax header with `path=from-pax`, then the member, whose header has the name `from-header`.
+The archive has a GNU long name header for `from-gnu`, a pax header with `path=from-pax`, and a file whose ustar header gives the name `from-header`.
 
-Neither POSIX nor GNU's format specifies how the two extensions interact.
-This case is ambiguous because nothing says which of the three names wins: the member is `from-pax`, `from-gnu` or `from-header`.
+Neither POSIX nor GNU's format specifies how the two extensions interact, so nothing determines which of the three names wins: `from-pax`, `from-gnu` or `from-header`.
 
 Decision point: which of several sources gives a member its name.
 Seen in: none of the scanned tarballs.
