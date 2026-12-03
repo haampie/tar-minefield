@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a header of typeflag <code>x</code>, without magic or version, whose data is the record <code>path=renamed</code>, then a file whose header has the POSIX magic and the name <code>header-name</code>.</p>
-<p>In POSIX, ustar and pax headers have the <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20magic%20field%20is%20the%20specification%20that%20this%20archive%20was%20output%20in%20this%20archive%20format">magic</a> <code>&quot;ustar\0&quot;</code>. This header has typeflag <code>x</code> but no magic. This case is ambiguous because the file is <code>renamed</code> if the header is parsed as an extended header, and <code>header-name</code> if it is not.</p>
+<p>The archive has a header of typeflag <code>x</code>, with no magic or version, whose payload is the record <code>path=renamed</code>, followed by a file with POSIX magic and the ustar name <code>header-name</code>.</p>
+<p>In POSIX, ustar and pax headers carry the <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20magic%20field%20is%20the%20specification%20that%20this%20archive%20was%20output%20in%20this%20archive%20format">magic</a> <code>&quot;ustar\0&quot;</code>. Without magic on the <code>x</code> header, a reader that parses it as an extended header extracts <code>renamed</code>, while one that does not extracts <code>header-name</code>.</p>
 <p><strong>Decision point:</strong> whether a header without magic may be an extended header.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,12 +52,12 @@
 
 A pax extended header without magic: a header, or a file?
 
-The archive has a header of typeflag `x`, without magic or version, whose data is the record
-`path=renamed`, then a file whose header has the POSIX magic and the name `header-name`.
+The archive has a header of typeflag `x`, with no magic or version, whose payload is the record
+`path=renamed`, followed by a file with POSIX magic and the ustar name `header-name`.
 
-In POSIX, ustar and pax headers have the magic `&quot;ustar\0&quot;`. This header has typeflag `x`
-but no magic. This case is ambiguous because the file is `renamed` if the header is parsed as an
-extended header, and `header-name` if it is not.
+In POSIX, ustar and pax headers carry the magic `&quot;ustar\0&quot;`. Without magic on the `x` header, a
+reader that parses it as an extended header extracts `renamed`, while one that does not extracts
+`header-name`.
 
 Decision point: whether a header without magic may be an extended header.
 Seen in: none of the scanned tarballs.
@@ -351,6 +351,6 @@ See also: F39, a pax header after a v7 header.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

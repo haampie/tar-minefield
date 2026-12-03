@@ -41,7 +41,7 @@
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a symlink <code>l</code> whose linkname field contains <code>safe</code>, a NUL byte, and <code>../x</code>.</p>
 <p>Under <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=except%20when%20all%20characters%20in%20the%20array%20contain%20non%2DNUL%20characters%20including%20the%20last%20character">POSIX</a>, the linkname field is NUL-terminated unless it fills all 100 bytes, so the link target is <code>safe</code>. A reader that copies the whole field instead of stopping at the first NUL sees <code>safe\0../x</code> in languages with length-delimited strings, whereas C system calls stop at the NUL. Creating the symlink then fails, or the string that is checked is not the one that is used.</p>
-<p>Because normal archivers zero-fill the remainder of the field and trailing bytes after the NUL have no valid purpose, a strict parser rejects the archive.</p>
+<p>Normal archivers zero-fill the rest of the field, so a strict parser rejects trailing bytes after the NUL.</p>
 <p><strong>Decision point:</strong> whether a linkname ends at its first NUL.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,13 +55,13 @@ Trailing bytes after the NUL terminator in a symlink target.
 
 The archive has a symlink `l` whose linkname field contains `safe`, a NUL byte, and `../x`.
 
-Under POSIX, the linkname field is NUL-terminated unless it fills all 100 bytes, so the
-link target is `safe`. A reader that copies the whole field instead of stopping at the first NUL
-sees `safe\0../x` in languages with length-delimited strings, whereas C system calls stop at the
-NUL. Creating the symlink then fails, or the string that is checked is not the one that is used.
+Under POSIX, the linkname field is NUL-terminated unless it fills all 100 bytes, so the link target
+is `safe`. A reader that copies the whole field instead of stopping at the first NUL sees
+`safe\0../x` in languages with length-delimited strings, whereas C system calls stop at the NUL.
+Creating the symlink then fails, or the string that is checked is not the one that is used.
 
-Because normal archivers zero-fill the remainder of the field and trailing bytes after the NUL have
-no valid purpose, a strict parser rejects the archive.
+Normal archivers zero-fill the rest of the field, so a strict parser rejects trailing bytes after
+the NUL.
 
 Decision point: whether a linkname ends at its first NUL.
 Seen in: none of the scanned tarballs.
@@ -235,6 +235,6 @@ See also: N14, trailing bytes after the NUL in a name.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

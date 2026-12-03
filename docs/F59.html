@@ -57,10 +57,10 @@ A NUL in the value of a pax xattr, before a `path` record.
 The archive has a file with two pax records: `SCHILY.xattr.user.a` (whose value is `x`, a NUL, and
 `y`) followed by `path=renamed`. The file&#x27;s ustar header gives the name `header-name`.
 
-Because pax records are delimited by their byte length and all
-characters of a value are data, the NUL is part of the xattr value and the file is
-extracted as `renamed`. A reader that stops parsing the pax payload at the first NUL, or discards
-any pax header containing a NUL, loses `path=renamed` and extracts `header-name`.
+Because pax records are delimited by their byte length and all characters of a value are data, the
+NUL is part of the xattr value and the file is extracted as `renamed`. A reader that stops parsing
+the pax payload at the first NUL, or discards any pax header containing a NUL, loses `path=renamed`
+and extracts `header-name`.
 
 Seen in: 32 of the scanned tarballs have a NUL in the value of an xattr, such as those of qd,
 sundials and pacparser in Spack.
@@ -350,6 +350,6 @@ sundials and pacparser in Spack.
 <p>See <a href="seen-in.html#F59">a sample of these 32 tarballs</a>, with the sha256 of each and an example from it.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -55,11 +55,10 @@ A pax path that is not UTF-8, declared as bytes with `hdrcharset=BINARY`.
 The archive has one file with `hdrcharset=BINARY` and `path=caf\xe9` (`café` in Latin-1) in its pax
 header, and `cafe` in its ustar name field.
 
-With `hdrcharset=BINARY`, the pax path is unencoded binary data, here the raw bytes
-`caf\xe9`. However, POSIX also requires a diagnostic message when a path cannot be
-translated to the current locale&#x27;s character set, and by default the file is bypassed. In
-a UTF-8 locale, a reader may extract the raw bytes `caf\xe9`, decode or replace `\xe9`, fall back to
-`cafe`, or bypass the file.
+With `hdrcharset=BINARY`, the pax path is unencoded binary data, here the raw bytes `caf\xe9`.
+However, POSIX also requires a diagnostic message when a path cannot be translated to the current
+locale&#x27;s character set, and by default the file is bypassed. In a UTF-8 locale, a reader may extract
+the raw bytes `caf\xe9`, decode or replace `\xe9`, fall back to `cafe`, or bypass the file.
 
 Decision point: whether a pax path declared as bytes is created as it is.
 Seen in: none of the scanned tarballs.
@@ -349,6 +348,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

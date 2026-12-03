@@ -55,12 +55,12 @@ A non-zero size in a symlink header, covering the next member&#x27;s header.
 The archive has a symlink `l` to `target` with a size field of 512, followed by an empty file
 `smuggled` and a file `b`.
 
-Under POSIX, symlinks do not store data blocks and their size field must be
-zero, so the following block is `smuggled`&#x27;s header. A reader that ignores the size
-field extracts `l`, `smuggled` and `b`, whereas one that skips 512 bytes of data misses `smuggled`
-and extracts only `l` and `b`. Some readers take the 512-byte block as the link target, creating a
-symlink to `smuggled` from the name at the start of that header; others extract `l` as a regular
-file containing the block, or reject the archive.
+Under POSIX, symlinks do not store data blocks and their size field must be zero, so the following
+block is `smuggled`&#x27;s header. A reader that ignores the size field extracts `l`, `smuggled` and `b`,
+whereas one that skips 512 bytes of data misses `smuggled` and extracts only `l` and `b`. Some
+readers take the 512-byte block as the link target, creating a symlink to `smuggled` from the name
+at the start of that header; others extract `l` as a regular file containing the block, or reject
+the archive.
 
 Decision point: whether a non-zero size in a symlink header consumes data blocks.
 Seen in: none of the scanned tarballs.
@@ -369,6 +369,6 @@ See also: F46, a pax `size` on a symlink, and F34, a non-zero size on a hardlink
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

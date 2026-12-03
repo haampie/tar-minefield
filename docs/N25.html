@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has one symlink, <code>link</code>, whose linkname field is empty.</p>
-<p>A symlink to the empty string cannot be created on most systems. In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20contents%20of%20the%20symbolic%20link%20shall%20be%20stored%20in%20the%20linkname%20field">POSIX</a>, it is allowed: the contents of a symlink are stored in its linkname field, and <code>symlink()</code> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/symlink.html#:~:text=shall%20be%20treated%20only%20as%20a%20string%20and%20shall%20not%20be%20validated%20as%20a%20pathname">takes them as a string</a>, not as a pathname; where the system refuses to create it, a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_15:~:text=If%20pax%20cannot%20create%20a%20file%20or%20a%20link%20when%20reading%20an%20archive">&quot;diagnostic message&quot;</a> is written. This case is rejected because the tree depends on the system: a symlink <code>link</code> with an empty target, or none.</p>
+<p>A symlink to the empty string cannot be created on most systems. In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20contents%20of%20the%20symbolic%20link%20shall%20be%20stored%20in%20the%20linkname%20field">POSIX</a>, it is allowed: the target is stored in the linkname field, and <code>symlink()</code> <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/symlink.html#:~:text=shall%20be%20treated%20only%20as%20a%20string%20and%20shall%20not%20be%20validated%20as%20a%20pathname">takes it as a string</a>, not a pathname; when the system refuses to create it, a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_15:~:text=If%20pax%20cannot%20create%20a%20file%20or%20a%20link%20when%20reading%20an%20archive">&quot;diagnostic message&quot;</a> is written. The extracted tree depends on the system: either a symlink <code>link</code> with an empty target, or nothing.</p>
 <p><strong>Decision point:</strong> whether a link with an empty target is a link.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,11 +54,10 @@ A symlink with an empty target.
 
 The archive has one symlink, `link`, whose linkname field is empty.
 
-A symlink to the empty string cannot be created on most systems. In POSIX, it is allowed:
-the contents of a symlink are stored in its linkname field, and `symlink()` takes them as a
-string, not as a pathname; where the system refuses to create it, a &quot;diagnostic
-message&quot; is written. This case is rejected because the tree depends on the system: a
-symlink `link` with an empty target, or none.
+A symlink to the empty string cannot be created on most systems. In POSIX, it is allowed: the target
+is stored in the linkname field, and `symlink()` takes it as a string, not a pathname; when the
+system refuses to create it, a &quot;diagnostic message&quot; is written. The extracted tree depends on the
+system: either a symlink `link` with an empty target, or nothing.
 
 Decision point: whether a link with an empty target is a link.
 Seen in: none of the scanned tarballs.
@@ -227,6 +226,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

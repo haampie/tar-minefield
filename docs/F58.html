@@ -58,11 +58,11 @@ The archive has a file `a` with size 512 in its ustar header and two records in 
 `comment` containing `x\n10 size=0`, followed by `size=512`. The 512-byte data block of `a` is a
 valid header for an empty file `smuggled`.
 
-Because pax records are delimited by their byte length, the comment is a single
-record that POSIX ignores, and `size=512` overrides the ustar size
-field, giving `a` the 512-byte block as its contents. A reader that splits the pax payload on
-newlines sees a `size=0` record before `size=512`; if it also takes the first `size` record instead
-of the last, it extracts an empty `a` followed by `smuggled`.
+Because pax records are delimited by their byte length, the comment is a single record that POSIX
+ignores, and `size=512` overrides the ustar size field, giving `a` the 512-byte block as its
+contents. A reader that splits the pax payload on newlines sees a `size=0` record before `size=512`;
+if it also takes the first `size` record instead of the last, it extracts an empty `a` followed by
+`smuggled`.
 
 Seen in: none of the scanned tarballs.
 See also: F28, a `size` record in a comment on a file without a pax size.
@@ -371,6 +371,6 @@ See also: F28, a `size` record in a comment on a file without a pax size.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

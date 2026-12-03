@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a regular file named <code>.</code>, followed by a file <code>b</code>.</p>
-<p>Because <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_16:~:text=The%20special%20filename%20dot%20shall%20refer%20to%20the%20directory%20specified%20by%20its%20predecessor">dot</a> refers to the current directory, <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=The%20extracted%20files%20shall%20be%20created%20performing%20pathname%20resolution">POSIX</a> resolves <code>.</code> to the destination directory itself. A regular file cannot be created over that directory, making this an <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_15:~:text=If%20pax%20cannot%20create%20a%20file%20or%20a%20link%20when%20reading%20an%20archive">error</a>. A reader that normalizes <code>.</code> away or skips uncreatable paths drops the first member and extracts only <code>b</code>. A reader that sanitizes reserved names extracts the file under a substitute name such as <code>_</code>, while others report an error.</p>
+<p>Because <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_16:~:text=The%20special%20filename%20dot%20shall%20refer%20to%20the%20directory%20specified%20by%20its%20predecessor">dot</a> refers to the current directory, <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=The%20extracted%20files%20shall%20be%20created%20performing%20pathname%20resolution">POSIX</a> resolves <code>.</code> to the destination directory itself. A regular file cannot be created over that directory, which is an <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_15:~:text=If%20pax%20cannot%20create%20a%20file%20or%20a%20link%20when%20reading%20an%20archive">error</a>. Normalizing <code>.</code> away or skipping uncreatable paths drops the first member and extracts only <code>b</code>, whereas sanitizing reserved names extracts the file under a substitute name such as <code>_</code>.</p>
 <p><strong>Decision point:</strong> how a reader handles a regular file named <code>.</code>.</p>
 <p><strong>Seen in:</strong> not measured, as the scanner did not record the member kind of <code>.</code>; 64 scanned tarballs contain a member named <code>.</code> or <code>./</code>.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,11 +54,10 @@ A regular file named `.`: skipped, renamed, or an error?
 
 The archive has a regular file named `.`, followed by a file `b`.
 
-Because dot refers to the current directory, POSIX resolves `.` to the
-destination directory itself. A regular file cannot be created over that directory, making this an
-error. A reader that normalizes `.` away or skips uncreatable paths drops the first
-member and extracts only `b`. A reader that sanitizes reserved names extracts the file under a
-substitute name such as `_`, while others report an error.
+Because dot refers to the current directory, POSIX resolves `.` to the destination directory itself.
+A regular file cannot be created over that directory, which is an error. Normalizing `.` away or
+skipping uncreatable paths drops the first member and extracts only `b`, whereas sanitizing reserved
+names extracts the file under a substitute name such as `_`.
 
 Decision point: how a reader handles a regular file named `.`.
 Seen in: not measured, as the scanner did not record the member kind of `.`; 64 scanned tarballs
@@ -354,6 +353,6 @@ See also: K06, a symlink named `.`, and N05, a directory `./`.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

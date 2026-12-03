@@ -55,12 +55,11 @@ A non-zero size in a FIFO header, covering the next member&#x27;s header.
 The archive has a FIFO `p` (typeflag `6`) with a size field of 512, followed by an empty file
 `smuggled` and a file `b`.
 
-Under POSIX, archives do not store data blocks for FIFOs or device nodes, and
-readers must ignore a FIFO&#x27;s size field (for devices, POSIX leaves the size field&#x27;s
-effect unspecified). The block after `p` is therefore `smuggled`&#x27;s header. A reader that ignores the
-FIFO&#x27;s size reaches `smuggled` and `b`, whereas one that skips 512 bytes of data, or extracts `p` as
-a regular file containing those 512 bytes, consumes `smuggled`&#x27;s header and extracts `b` without
-`smuggled`.
+Under POSIX, archives do not store data blocks for FIFOs or device nodes, and readers must ignore a
+FIFO&#x27;s size field (for devices, POSIX leaves the size field&#x27;s effect unspecified). The block after
+`p` is therefore `smuggled`&#x27;s header. A reader that ignores the FIFO&#x27;s size reaches `smuggled` and
+`b`, whereas one that skips 512 bytes of data, or extracts `p` as a regular file containing those
+512 bytes, consumes `smuggled`&#x27;s header and extracts `b` without `smuggled`.
 
 Decision point: whether a non-zero size in a FIFO header consumes data blocks.
 Seen in: none of the scanned tarballs.
@@ -369,6 +368,6 @@ See also: F68, a non-zero size on a symlink, and K08, a FIFO.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

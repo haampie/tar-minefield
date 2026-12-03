@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a symlink <code>a</code> to <code>target</code>, then a file <code>a</code>.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=The%20extracted%20files%20shall%20be%20created%20performing%20pathname%20resolution">POSIX</a>, files are created by pathname resolution, which follows a symlink, but a member is also extracted as a file of its <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">own type</a>. This case is ambiguous because the file either replaces the link, or is written through it, to <code>target</code>.</p>
+<p>The archive has a symlink <code>a</code> to <code>target</code>, followed by a file <code>a</code>.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=The%20extracted%20files%20shall%20be%20created%20performing%20pathname%20resolution">POSIX</a>, files are created by pathname resolution, which follows a symlink, while each member is also extracted with its <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">archived file type</a>. Extracting the file either replaces the symlink <code>a</code> or writes through it to <code>target</code>.</p>
 <p><strong>Decision point:</strong> whether writing a member follows a symlink in its place.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,11 +52,11 @@
 
 A symlink, then a file of the same name: replace the link, or write through it?
 
-The archive has a symlink `a` to `target`, then a file `a`.
+The archive has a symlink `a` to `target`, followed by a file `a`.
 
-In POSIX, files are created by pathname resolution, which follows a symlink, but a
-member is also extracted as a file of its own type. This case is ambiguous because the
-file either replaces the link, or is written through it, to `target`.
+In POSIX, files are created by pathname resolution, which follows a symlink, while each member is
+also extracted with its archived file type. Extracting the file either replaces the symlink `a` or
+writes through it to `target`.
 
 Decision point: whether writing a member follows a symlink in its place.
 Seen in: none of the scanned tarballs.
@@ -310,6 +310,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

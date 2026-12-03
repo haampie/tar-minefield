@@ -55,11 +55,11 @@ A pax `size` in Arabic-Indic digits, `٥١٢`, which some conversions of strings
 The archive has a file `a` whose pax header sets `size` to `٥١٢` (512 in UTF-8 Arabic-Indic digits,
 U+0665 U+0661 U+0662) and whose ustar header has size 0, followed by an empty file `smuggled`.
 
-In POSIX, a pax size uses ASCII decimal digits. Read leniently, number parsers that
-accept any Unicode decimal digit, such as Python&#x27;s `int` and Java&#x27;s `Long.parseLong`, parse `٥١٢` as
-512 and consume the next block as `a`&#x27;s data, while a reader that rejects non-ASCII digits and falls
-back to the ustar size of 0 reads the next block as `smuggled`&#x27;s header. Neither follows from POSIX,
-which does not say what a `size` record that is not a decimal number means.
+In POSIX, a pax size uses ASCII decimal digits. Read leniently, number parsers that accept any
+Unicode decimal digit, such as Python&#x27;s `int` and Java&#x27;s `Long.parseLong`, parse `٥١٢` as 512 and
+consume the next block as `a`&#x27;s data, while a reader that rejects non-ASCII digits and falls back to
+the ustar size of 0 reads the next block as `smuggled`&#x27;s header. Neither follows from POSIX, which
+does not say what a `size` record that is not a decimal number means.
 
 Decision point: which digits a pax number may have.
 Seen in: none of the scanned tarballs.
@@ -363,6 +363,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

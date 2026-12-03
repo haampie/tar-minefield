@@ -55,10 +55,10 @@ A size field starting with the octal prefix `0o`.
 The archive has a file `a` with `0o000001000` in its size field, followed by an empty file
 `smuggled`.
 
-In POSIX, numeric fields contain only leading-zero-filled octal digits, without a
-prefix such as `0o`. A reader that accepts `0o` as an octal prefix, as Python&#x27;s `int` does, parses
-octal 1000 (512) and consumes the next block as `a`&#x27;s data. A reader that stops at the `o` parses
-the leading `0` as size 0 and reads the next block as `smuggled`&#x27;s header.
+In POSIX, numeric fields contain only leading-zero-filled octal digits, without a prefix such as
+`0o`. A reader that accepts `0o` as an octal prefix, as Python&#x27;s `int` does, parses octal 1000 (512)
+and consumes the next block as `a`&#x27;s data. A reader that stops at the `o` parses the leading `0` as
+size 0 and reads the next block as `smuggled`&#x27;s header.
 
 Decision point: how a numeric field containing a letter is parsed.
 Seen in: none of the scanned tarballs.
@@ -282,6 +282,6 @@ See also: F37, a size with the digit 9, and F51, a size with a plus sign.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

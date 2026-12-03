@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code>, followed by the first 300 bytes of a header for a file <code>b</code>, where the archive ends.</p>
-<p>Every POSIX header is a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=Each%20logical%20record%20shall%20be%20a%20fixed%2Dsize%20logical%20record%20of%20512%20octets">512-byte block</a>, so this archive is truncated. Most readers report an error on the partial block. A reader that treats a short read as the end of the archive stops after extracting <code>a</code>, while one that parses the 300 available bytes as a header extracts both <code>a</code> and an empty <code>b</code>.</p>
+<p>Every POSIX header is a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=Each%20logical%20record%20shall%20be%20a%20fixed%2Dsize%20logical%20record%20of%20512%20octets">512-byte block</a>, so this archive is truncated. A reader that treats the short read as the end of the archive stops after extracting <code>a</code>, while one that parses the 300 available bytes as a header extracts both <code>a</code> and an empty <code>b</code>.</p>
 <p><strong>Decision point:</strong> whether a truncated header at the end of an archive is treated as EOF.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,10 +55,9 @@ An archive that ends inside a header.
 The archive has a file `a`, followed by the first 300 bytes of a header for a file `b`, where the
 archive ends.
 
-Every POSIX header is a 512-byte block, so this archive is truncated. Most readers
-report an error on the partial block. A reader that treats a short read as the end of the archive
-stops after extracting `a`, while one that parses the 300 available bytes as a header extracts both
-`a` and an empty `b`.
+Every POSIX header is a 512-byte block, so this archive is truncated. A reader that treats the short
+read as the end of the archive stops after extracting `a`, while one that parses the 300 available
+bytes as a header extracts both `a` and an empty `b`.
 
 Decision point: whether a truncated header at the end of an archive is treated as EOF.
 Seen in: none of the scanned tarballs.
@@ -214,6 +213,6 @@ member.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -55,9 +55,9 @@ A size in the header of a directory, which takes the next header for its data.
 The archive has a directory `dir/` with a size field of 512, followed by an empty file
 `dir/smuggled`.
 
-Under POSIX, directories do not store data blocks regardless of size, so the next block
-is `dir/smuggled`&#x27;s header. A reader that honors a non-zero size on a directory consumes that block
-as the directory&#x27;s data and extracts only `dir/`.
+Under POSIX, directories do not store data blocks regardless of size, so the next block is
+`dir/smuggled`&#x27;s header. A reader that honors a non-zero size on a directory consumes that block as
+the directory&#x27;s data and extracts only `dir/`.
 
 Decision point: whether the size in the header of a directory applies.
 Seen in: none of the scanned tarballs.
@@ -282,6 +282,6 @@ rejected as well.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

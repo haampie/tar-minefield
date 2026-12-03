@@ -58,9 +58,9 @@ A 155-byte ustar prefix that fills the entire field without a trailing NUL.
 The archive has one file with 155 `p`s (and no NUL) in its prefix field and `file` in its name
 field.
 
-Under POSIX, a member&#x27;s pathname is its prefix (up to the first NUL), a slash, and its
-name. Like a 100-byte name field, a full 155-byte prefix does not need a terminating
-NUL and ends at the field boundary, placing `file` inside a directory of 155 `p`s.
+Under POSIX, a member&#x27;s pathname is its prefix (up to the first NUL), a slash, and its name. Like a
+100-byte name field, a full 155-byte prefix does not need a terminating NUL and ends at the field
+boundary, placing `file` inside a directory of 155 `p`s.
 
 Seen in: not measured, as the scanner does not record prefix lengths; thousands of tarballs use the
 prefix field.
@@ -269,6 +269,6 @@ See also: N02, a 100-byte name without a NUL, and N04, a name split across prefi
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

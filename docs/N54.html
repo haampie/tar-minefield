@@ -58,10 +58,10 @@ A non-ASCII UTF-8 pax `path`.
 The archive has one file with `path=日本語/café.txt` (encoded in UTF-8) in its pax header and
 `nihongo/cafe.txt` in its ustar name field.
 
-In POSIX, pax records use UTF-8 and a `path` record overrides the ustar name and
-prefix fields, which is the standard way to store non-ASCII filenames. The extracted file is
-`日本語/café.txt`. A reader that decodes the pax record using a different character set, such as
-Latin-1, extracts the file under a mangled name.
+In POSIX, pax records use UTF-8 and a `path` record overrides the ustar name and prefix fields,
+which is the standard way to store non-ASCII filenames. The extracted file is `日本語/café.txt`. A
+reader that decodes the pax record using a different character set, such as Latin-1, extracts the
+file under a mangled name.
 
 Seen in: 789 of the scanned tarballs have non-ASCII names, either in a pax `path` or in the ustar
 name field.
@@ -355,6 +355,6 @@ See also: N03, a long name in a pax `path`, and N18, a non-UTF-8 name.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

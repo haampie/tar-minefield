@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code> with mode 644, followed by a hardlink <code>h</code> to <code>a</code> with mode 755.</p>
-<p>A <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=Represents%20a%20file%20linked%20to%20another%20file%2C%20of%20any%20type%2C%20previously%20archived">hardlink</a> is a second directory entry for an existing file, and all hardlinks to one inode share a single mode. Archivers normally record the same mode in both headers, whereas here the modes disagree. A reader that ignores the hardlink&#x27;s mode leaves the shared file at mode 644 (non-executable under both names). A reader that applies the hardlink&#x27;s mode changes the shared file to 755 (executable under both names). Finally, a reader that copies the target instead of hardlinking it leaves <code>a</code> non-executable and makes <code>h</code> executable.</p>
+<p>A <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=Represents%20a%20file%20linked%20to%20another%20file%2C%20of%20any%20type%2C%20previously%20archived">hardlink</a> is a second directory entry for an existing file, and all hardlinks to one inode share a single mode. Archivers normally record the same mode in both headers, whereas here the modes disagree. A reader that ignores the hardlink&#x27;s mode leaves both names at mode 644 (non-executable); one that applies it changes the shared file to 755 (executable under both names); one that copies the target instead of hardlinking leaves <code>a</code> non-executable and makes <code>h</code> executable.</p>
 <p><strong>Decision point:</strong> whether a hardlink header&#x27;s mode updates the linked file&#x27;s mode.</p>
 <p><strong>Seen in:</strong> not measured, as the scanner does not record modes; 233 scanned tarballs contain hardlinks.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,12 +54,11 @@ A hardlink with mode 755 to a file with mode 644.
 
 The archive has a file `a` with mode 644, followed by a hardlink `h` to `a` with mode 755.
 
-A hardlink is a second directory entry for an existing file, and all hardlinks to one
-inode share a single mode. Archivers normally record the same mode in both headers, whereas here the
-modes disagree. A reader that ignores the hardlink&#x27;s mode leaves the shared file at mode 644
-(non-executable under both names). A reader that applies the hardlink&#x27;s mode changes the shared file
-to 755 (executable under both names). Finally, a reader that copies the target instead of
-hardlinking it leaves `a` non-executable and makes `h` executable.
+A hardlink is a second directory entry for an existing file, and all hardlinks to one inode share a
+single mode. Archivers normally record the same mode in both headers, whereas here the modes
+disagree. A reader that ignores the hardlink&#x27;s mode leaves both names at mode 644 (non-executable);
+one that applies it changes the shared file to 755 (executable under both names); one that copies
+the target instead of hardlinking leaves `a` non-executable and makes `h` executable.
 
 Decision point: whether a hardlink header&#x27;s mode updates the linked file&#x27;s mode.
 Seen in: not measured, as the scanner does not record modes; 233 scanned tarballs contain hardlinks.
@@ -319,6 +318,6 @@ See also: S17, a file, a hardlink to it, then the file again, and K09, an execut
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

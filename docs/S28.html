@@ -54,11 +54,10 @@ A hardlink to `a/`, where `a` is a regular file.
 
 The archive has a regular file `a`, followed by a hardlink `h` with linkname `a/`.
 
-A pathname with a trailing slash resolves only to a directory. Because `a` is a
-regular file, `a/` does not resolve as a filesystem path, and an uncreatable hardlink is an
-error. A reader that strips trailing slashes from hardlink targets links `h` to `a`,
-whereas one that passes `a/` to the OS or matches it verbatim against member names either reports an
-error or skips the link.
+A pathname with a trailing slash resolves only to a directory. Because `a` is a regular file, `a/`
+does not resolve as a filesystem path, and an uncreatable hardlink is an error. A reader that strips
+trailing slashes from hardlink targets links `h` to `a`, whereas one that passes `a/` to the OS or
+matches it verbatim against member names either reports an error or skips the link.
 
 Decision point: whether a trailing slash on a hardlink target is stripped.
 Seen in: not measured, as earlier scanner versions stripped trailing slashes from hardlink targets;
@@ -320,6 +319,6 @@ slash.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code> with <code>size=0777</code> in its pax header and size 0 in its ustar header, followed by two empty files, <code>smuggled-1</code> and <code>smuggled-2</code>.</p>
-<p>A pax size is a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20size%20of%20the%20file%20in%20octets%2C%20expressed%20as%20a%20decimal%20number">decimal number</a> and POSIX does not forbid leading zeros, so the POSIX size is 777 bytes (spanning two 512-byte blocks and consuming both <code>smuggled-1</code> and <code>smuggled-2</code> as <code>a</code>&#x27;s data). However, a reader that parses pax numbers with C&#x27;s <code>strtoul(s, NULL, 0)</code> or treats leading-zero numbers as octal reads <code>0777</code> as 511 bytes (consuming one block, so <code>smuggled-2</code> is extracted as a separate file). A reader that rejects the leading zero and falls back to the ustar size of 0—contrary to POSIX, which requires <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=overrides%20or%20deletes%20a%20corresponding%20field%20in%20the%20ustar%20header%20block">ignoring</a> the ustar size— extracts both <code>smuggled-1</code> and <code>smuggled-2</code>.</p>
+<p>A pax size is a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20size%20of%20the%20file%20in%20octets%2C%20expressed%20as%20a%20decimal%20number">decimal number</a> and POSIX does not forbid leading zeros, so the POSIX size is 777 bytes (two 512-byte blocks, consuming both <code>smuggled-1</code> and <code>smuggled-2</code> as <code>a</code>&#x27;s data). A reader that parses pax numbers with C&#x27;s <code>strtoul(s, NULL, 0)</code> or treats leading-zero numbers as octal reads <code>0777</code> as 511 bytes (one block, so <code>smuggled-2</code> is extracted as a separate file). One that rejects the leading zero and falls back to the ustar size of 0 (contrary to POSIX, which requires <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=overrides%20or%20deletes%20a%20corresponding%20field%20in%20the%20ustar%20header%20block">ignoring</a> the ustar size) extracts both <code>smuggled-1</code> and <code>smuggled-2</code>.</p>
 <p><strong>Decision point:</strong> whether a pax number with a leading zero is decimal or octal.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,13 +55,12 @@ A pax `size` with a leading zero, `0777`: 777 in decimal, as POSIX says, or 511 
 The archive has a file `a` with `size=0777` in its pax header and size 0 in its ustar header,
 followed by two empty files, `smuggled-1` and `smuggled-2`.
 
-A pax size is a decimal number and POSIX does not forbid leading zeros, so the
-POSIX size is 777 bytes (spanning two 512-byte blocks and consuming both `smuggled-1` and
-`smuggled-2` as `a`&#x27;s data). However, a reader that parses pax numbers with C&#x27;s `strtoul(s, NULL,
-0)` or treats leading-zero numbers as octal reads `0777` as 511 bytes (consuming one block, so
-`smuggled-2` is extracted as a separate file). A reader that rejects the leading zero and falls back
-to the ustar size of 0—contrary to POSIX, which requires ignoring the ustar size—
-extracts both `smuggled-1` and `smuggled-2`.
+A pax size is a decimal number and POSIX does not forbid leading zeros, so the POSIX size is 777
+bytes (two 512-byte blocks, consuming both `smuggled-1` and `smuggled-2` as `a`&#x27;s data). A reader
+that parses pax numbers with C&#x27;s `strtoul(s, NULL, 0)` or treats leading-zero numbers as octal reads
+`0777` as 511 bytes (one block, so `smuggled-2` is extracted as a separate file). One that rejects
+the leading zero and falls back to the ustar size of 0 (contrary to POSIX, which requires ignoring
+the ustar size) extracts both `smuggled-1` and `smuggled-2`.
 
 Decision point: whether a pax number with a leading zero is decimal or octal.
 Seen in: none of the scanned tarballs.
@@ -415,6 +414,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

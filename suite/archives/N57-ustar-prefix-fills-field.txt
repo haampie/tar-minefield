@@ -5,9 +5,9 @@ A 155-byte ustar prefix that fills the entire field without a trailing NUL.
 The archive has one file with 155 `p`s (and no NUL) in its prefix field and `file` in its name
 field.
 
-Under POSIX, a member's pathname is its prefix (up to the first NUL), a slash, and its
-name. Like a 100-byte name field, a full 155-byte prefix does not need a terminating
-NUL and ends at the field boundary, placing `file` inside a directory of 155 `p`s.
+Under POSIX, a member's pathname is its prefix (up to the first NUL), a slash, and its name. Like a
+100-byte name field, a full 155-byte prefix does not need a terminating NUL and ends at the field
+boundary, placing `file` inside a directory of 155 `p`s.
 
 Seen in: not measured, as the scanner does not record prefix lengths; thousands of tarballs use the
 prefix field.

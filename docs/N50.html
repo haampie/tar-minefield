@@ -58,10 +58,9 @@ A name with an inner `.` component: `c/./d`.
 
 The archive has one file, `c/./d`.
 
-Because dot refers to its enclosing directory, POSIX resolves `c/./d` to `c/d`.
-A reader that compares member names as raw strings fails to notice that `c/./d` and `c/d` name the
-same file. The default policy tolerates `c/./d`, and treats `c/./d` and `c/d` in the same archive as
-duplicates.
+Because dot refers to its enclosing directory, POSIX resolves `c/./d` to `c/d`. A reader that
+compares member names as raw strings fails to notice that `c/./d` and `c/d` name the same file. The
+default policy tolerates `c/./d`, and treats `c/./d` and `c/d` in the same archive as duplicates.
 
 Decision point: whether `.` components are normalized before comparing member names.
 Seen in: 10 of the scanned tarballs, such as besu 24.1.2 and xdaliclock 2.49.
@@ -270,6 +269,6 @@ See also: N06, the name `./a`, and N49, a name with two consecutive slashes.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

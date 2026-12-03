@@ -54,13 +54,12 @@ A hardlink to a directory.
 
 The archive has a directory `d`, a file `d/f`, and a hardlink `h` to `d`.
 
-In POSIX, a hardlink refers to a previously archived file of any type, including a
-directory. However, `link()` on a directory fails on most systems, and when a hardlink
-cannot be created, the extractor must either report an error or restore the data from
-the original file. Readers handle `h` in five ways: create an empty directory `h` matching
-the target&#x27;s kind, recursively copy `d` so that the tree also contains `h/f`, fall back to creating
-an empty regular file `h`, skip the uncreatable hardlink and extract only `d` and `d/f`, or report
-an error.
+In POSIX, a hardlink refers to a previously archived file of any type, including a directory.
+However, `link()` on a directory fails on most systems, and when a hardlink cannot be created, the
+extractor must either report an error or restore the data from the original file. Readers handle `h`
+in five ways: create an empty directory `h` matching the target&#x27;s kind, recursively copy `d` so that
+the tree also contains `h/f`, fall back to creating an empty regular file `h`, skip the uncreatable
+hardlink and extract only `d` and `d/f`, or report an error.
 
 Decision point: how a reader handles a hardlink to a directory.
 Seen in: none of the scanned tarballs.
@@ -369,6 +368,6 @@ See also: S06, a hardlink to a symlink, and S03, a hardlink to a missing target.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

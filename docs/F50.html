@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code> with <code>size=5_12</code> in its pax header and size 0 in its ustar header, followed by an empty file <code>smuggled</code>.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20size%20of%20the%20file%20in%20octets%2C%20expressed%20as%20a%20decimal%20number">POSIX</a>, a pax size is an integer in decimal digits. Read leniently, a reader whose number parser allows underscores as digit separators reads 512 and consumes the next block as <code>a</code>&#x27;s data. A reader that stops parsing at the underscore reads a size of 5 and extracts the first 5 bytes of the next block as <code>a</code>. A reader that ignores the invalid pax <code>size</code> falls back to the ustar size of 0 and reads the next block as <code>smuggled</code>&#x27;s header.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20size%20of%20the%20file%20in%20octets%2C%20expressed%20as%20a%20decimal%20number">POSIX</a>, a pax size is an integer in decimal digits. If a lenient reader&#x27;s number parser allows underscores as digit separators, it reads 512 and consumes the next block as <code>a</code>&#x27;s data. A reader that stops at the underscore gets size 5 (extracting the first 5 bytes of the next block as <code>a</code>), while one that ignores the invalid pax <code>size</code> falls back to the ustar size of 0 and reads the next block as <code>smuggled</code>&#x27;s header.</p>
 <p><strong>Decision point:</strong> how a pax size that is not a decimal number is read.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,11 +55,11 @@ A pax `size` with an underscore, `5_12`, which some conversions of strings to nu
 The archive has a file `a` with `size=5_12` in its pax header and size 0 in its ustar header,
 followed by an empty file `smuggled`.
 
-In POSIX, a pax size is an integer in decimal digits. Read leniently, a reader whose
-number parser allows underscores as digit separators reads 512 and consumes the next block as `a`&#x27;s
-data. A reader that stops parsing at the underscore reads a size of 5 and extracts the first 5 bytes
-of the next block as `a`. A reader that ignores the invalid pax `size` falls back to the ustar size
-of 0 and reads the next block as `smuggled`&#x27;s header.
+In POSIX, a pax size is an integer in decimal digits. If a lenient reader&#x27;s number parser allows
+underscores as digit separators, it reads 512 and consumes the next block as `a`&#x27;s data. A reader
+that stops at the underscore gets size 5 (extracting the first 5 bytes of the next block as `a`),
+while one that ignores the invalid pax `size` falls back to the ustar size of 0 and reads the next
+block as `smuggled`&#x27;s header.
 
 Decision point: how a pax size that is not a decimal number is read.
 Seen in: none of the scanned tarballs.
@@ -369,6 +369,6 @@ are not ASCII.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

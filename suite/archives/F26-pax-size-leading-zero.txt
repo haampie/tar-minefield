@@ -5,13 +5,12 @@ A pax `size` with a leading zero, `0777`: 777 in decimal, as POSIX says, or 511 
 The archive has a file `a` with `size=0777` in its pax header and size 0 in its ustar header,
 followed by two empty files, `smuggled-1` and `smuggled-2`.
 
-A pax size is a decimal number and POSIX does not forbid leading zeros, so the
-POSIX size is 777 bytes (spanning two 512-byte blocks and consuming both `smuggled-1` and
-`smuggled-2` as `a`'s data). However, a reader that parses pax numbers with C's `strtoul(s, NULL,
-0)` or treats leading-zero numbers as octal reads `0777` as 511 bytes (consuming one block, so
-`smuggled-2` is extracted as a separate file). A reader that rejects the leading zero and falls back
-to the ustar size of 0—contrary to POSIX, which requires ignoring the ustar size—
-extracts both `smuggled-1` and `smuggled-2`.
+A pax size is a decimal number and POSIX does not forbid leading zeros, so the POSIX size is 777
+bytes (two 512-byte blocks, consuming both `smuggled-1` and `smuggled-2` as `a`'s data). A reader
+that parses pax numbers with C's `strtoul(s, NULL, 0)` or treats leading-zero numbers as octal reads
+`0777` as 511 bytes (one block, so `smuggled-2` is extracted as a separate file). One that rejects
+the leading zero and falls back to the ustar size of 0 (contrary to POSIX, which requires ignoring
+the ustar size) extracts both `smuggled-1` and `smuggled-2`.
 
 Decision point: whether a pax number with a leading zero is decimal or octal.
 Seen in: none of the scanned tarballs.

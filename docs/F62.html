@@ -56,10 +56,10 @@ The archive has a 5-byte file `a` containing `12345`, preceded by a pax header w
 `SCHILY.realsize=2`.
 
 In star&#x27;s sparse format, `SCHILY.realsize` holds the file&#x27;s full size including holes, while the
-header&#x27;s size field gives the stored data size. Under POSIX, this key is a
-vendor extension that other readers need not recognize. Here `a` is a regular file with no hole map.
-A reader that ignores `SCHILY.realsize` extracts all 5 bytes, whereas one that applies it truncates
-the file to its first 2 bytes, `12`.
+header&#x27;s size field gives the stored data size. Under POSIX, this key is a vendor extension that
+other readers need not recognize. Here `a` is a regular file with no hole map. A reader that ignores
+`SCHILY.realsize` extracts all 5 bytes, whereas one that applies it truncates the file to its first
+2 bytes, `12`.
 
 Decision point: whether `SCHILY.realsize` applies to a non-sparse file.
 Seen in: none of the scanned tarballs.
@@ -353,6 +353,6 @@ See also: N36, GNU sparse pax keys.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

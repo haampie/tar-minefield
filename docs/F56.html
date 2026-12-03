@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a file <code>a</code> of 512 bytes, whose size field is in base-256: the byte <code>0x80</code>, followed by 512 as a binary number.</p>
-<p>Sizes of 8 GiB and over do not fit in the 11 octal digits of the size field. In pax, they are written in a <code>size</code> record. In GNU&#x27;s format, they are written in base-256. The first byte of the field, <code>0x80</code>, tells it apart from octal. In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a>, numeric fields are octal, so base-256 is an extension. This case is tolerated because it has one reading, here 512: a reader that does not support base-256 cannot take it for octal. It is a small instance of the base-256 sizes of large files, which no case can contain.</p>
+<p>The archive has a 512-byte file <code>a</code> whose size field uses GNU base-256 encoding: a leading <code>0x80</code> byte followed by 512 as an 11-byte big-endian integer.</p>
+<p>File sizes of 8 GiB or more overflow the 11-digit octal size field. In pax, they go in a <code>size</code> record; in GNU&#x27;s format, they are encoded in base-256, marked by <code>0x80</code> in the first byte. Base-256 is an extension: <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a> numeric fields are octal, and a reader without base-256 support cannot mistake <code>0x80</code> for octal. The default policy tolerates this case because it has only one reading (512). It stands in for 8 GiB+ files that would be too large for a test archive.</p>
 <p>The expected tree:</p>
 <div class="wide"><table class="tree"><colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 40%"></colgroup><tr><th>path</th><th>kind</th><th>contents</th></tr>
 <tr><td><code>a</code></td><td>file</td><td>512 bytes, sha256 <code title="a0b708e633655e5bdde514831e5ea443671e7e1b5f704613ae051824d0fa50f6">a0b708e6</code></td></tr></table></div>
@@ -54,15 +54,14 @@
 
 A size of 512 in base-256.
 
-The archive has a file `a` of 512 bytes, whose size field is in base-256: the byte `0x80`, followed
-by 512 as a binary number.
+The archive has a 512-byte file `a` whose size field uses GNU base-256 encoding: a leading `0x80`
+byte followed by 512 as an 11-byte big-endian integer.
 
-Sizes of 8 GiB and over do not fit in the 11 octal digits of the size field. In pax, they are
-written in a `size` record. In GNU&#x27;s format, they are written in base-256. The first byte of the
-field, `0x80`, tells it apart from octal. In POSIX, numeric fields are octal, so
-base-256 is an extension. This case is tolerated because it has one reading, here 512: a reader that
-does not support base-256 cannot take it for octal. It is a small instance of the base-256 sizes of
-large files, which no case can contain.
+File sizes of 8 GiB or more overflow the 11-digit octal size field. In pax, they go in a `size`
+record; in GNU&#x27;s format, they are encoded in base-256, marked by `0x80` in the first byte. Base-256
+is an extension: POSIX numeric fields are octal, and a reader without base-256 support cannot
+mistake `0x80` for octal. The default policy tolerates this case because it has only one reading
+(512). It stands in for 8 GiB+ files that would be too large for a test archive.
 
 Seen in: none of the scanned tarballs.
 See also: F29 and F30, a negative size and a size past 64 bits, in base-256.
@@ -270,6 +269,6 @@ See also: F29 and F30, a negative size and a size past 64 bits, in base-256.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

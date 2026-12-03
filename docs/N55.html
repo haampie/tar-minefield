@@ -56,8 +56,7 @@ A symlink with both a GNU long link target (`K`) and a GNU long name (`L`).
 
 The archive has a GNU long link header (typeflag `K`) containing 120 `t`s and a NUL, followed by a
 GNU long name header (typeflag `L`) containing 120 `l`s and a NUL, and then a symlink (typeflag `2`)
-with GNU magic whose ustar name and linkname fields hold the first 100 bytes of the name and
-target.
+with GNU magic whose ustar name and linkname fields hold the first 100 bytes of the name and target.
 
 The `L` header overrides the ustar name field and the `K` header overrides the linkname field,
 producing a symlink named with 120 `l`s that points to 120 `t`s. GNU tar always emits `K` before `L`
@@ -404,6 +403,6 @@ See also: N47, a GNU long link name alone, and N01, a GNU long file name.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

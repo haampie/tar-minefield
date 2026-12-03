@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has an <code>x</code> extended header with <code>path=from-pax</code>, followed by a <code>g</code> global header with only a <code>comment</code>, and then a file whose ustar header gives the name <code>header-name</code>.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_02:~:text=Represents%20extended%20header%20records%20for%20the%20following%20file%20in%20the%20archive">POSIX</a>, an extended header applies to the file that follows it, while a global header is not a file but <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_02:~:text=Represents%20global%20extended%20header%20records%20for%20the%20following%20files%20in%20the%20archive">metadata for subsequent files</a>. However, POSIX <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_01:~:text=Each%20file%20archived%20shall%20be%20represented%20by%20the%20following%20sequence">describes</a> each member as preceded by at most one extended or global header, leaving an <code>x</code> header followed by a <code>g</code> header unspecified. A reader that attaches <code>x</code> to the immediately following <code>g</code> header discards <code>path=from-pax</code> and extracts <code>header-name</code>, whereas one that carries <code>x</code> across the global header to the file extracts <code>from-pax</code>.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_02:~:text=Represents%20extended%20header%20records%20for%20the%20following%20file%20in%20the%20archive">POSIX</a>, an extended header applies to the file that follows it, while a global header is not a file but <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_02:~:text=Represents%20global%20extended%20header%20records%20for%20the%20following%20files%20in%20the%20archive">metadata for subsequent files</a>. POSIX <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_01:~:text=Each%20file%20archived%20shall%20be%20represented%20by%20the%20following%20sequence">describes</a> each member as preceded by at most one extended or global header, so an <code>x</code> header followed by a <code>g</code> header is unspecified. Attaching <code>x</code> to the <code>g</code> header discards <code>path=from-pax</code> and extracts <code>header-name</code>; carrying <code>x</code> across the global header to the file extracts <code>from-pax</code>.</p>
 <p><strong>Decision point:</strong> which header an extended header applies to.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,12 +55,11 @@ A global pax header between an extended header and its member.
 The archive has an `x` extended header with `path=from-pax`, followed by a `g` global header with
 only a `comment`, and then a file whose ustar header gives the name `header-name`.
 
-In POSIX, an extended header applies to the file that follows it, while a global header
-is not a file but metadata for subsequent files. However, POSIX
-describes each member as preceded by at most one extended or global header, leaving an
-`x` header followed by a `g` header unspecified. A reader that attaches `x` to the immediately
-following `g` header discards `path=from-pax` and extracts `header-name`, whereas one that carries
-`x` across the global header to the file extracts `from-pax`.
+In POSIX, an extended header applies to the file that follows it, while a global header is not a
+file but metadata for subsequent files. POSIX describes each member as preceded by at most one
+extended or global header, so an `x` header followed by a `g` header is unspecified. Attaching `x`
+to the `g` header discards `path=from-pax` and extracts `header-name`; carrying `x` across the
+global header to the file extracts `from-pax`.
 
 Decision point: which header an extended header applies to.
 Seen in: none of the scanned tarballs.
@@ -434,6 +433,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

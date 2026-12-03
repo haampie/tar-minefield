@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has one regular file (typeflag <code>0</code>) named <code>a/.</code>.</p>
-<p>Because <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_16:~:text=The%20special%20filename%20dot%20shall%20refer%20to%20the%20directory%20specified%20by%20its%20predecessor">dot</a> refers to its enclosing directory, <code>a/.</code> resolves only if <code>a</code> is a directory, yet <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">POSIX</a> requires extracting the member as a regular file, resulting in an <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_15:~:text=If%20pax%20cannot%20create%20a%20file%20or%20a%20link%20when%20reading%20an%20archive">error</a>. A reader that strips the trailing <code>/.</code> before extraction creates a regular file <code>a</code>. A reader that first creates parent directories makes <code>a</code> a directory and then fails or skips the file, leaving an empty directory <code>a</code>. A reader that renames the final <code>.</code> component extracts a regular file inside <code>a</code>, such as <code>a/_</code>, while other readers report an error.</p>
+<p>Because <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_16:~:text=The%20special%20filename%20dot%20shall%20refer%20to%20the%20directory%20specified%20by%20its%20predecessor">dot</a> refers to its enclosing directory, <code>a/.</code> resolves only if <code>a</code> is a directory, yet <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">POSIX</a> requires extracting the member as a regular file, so creating a regular file at <code>a/.</code> is an <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_15:~:text=If%20pax%20cannot%20create%20a%20file%20or%20a%20link%20when%20reading%20an%20archive">error</a>. A reader that strips the trailing <code>/.</code> creates a regular file <code>a</code>, while one that renames the final <code>.</code> component extracts a regular file inside <code>a</code>, such as <code>a/_</code>. One that creates parent directories first makes <code>a</code> a directory and then fails on or skips the file, leaving an empty directory <code>a</code>.</p>
 <p><strong>Decision point:</strong> whether a trailing <code>/.</code> on a regular file&#x27;s name is stripped before extraction.</p>
 <p><strong>Seen in:</strong> not measured, as earlier scanner versions grouped trailing <code>/.</code> with inner <code>.</code> components; 10 scanned tarballs have a <code>.</code> component.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,12 +54,11 @@ A regular file named `a/.`: a file `a`, or a directory?
 
 The archive has one regular file (typeflag `0`) named `a/.`.
 
-Because dot refers to its enclosing directory, `a/.` resolves only if `a` is a directory, yet
-POSIX requires extracting the member as a regular file, resulting in an
-error. A reader that strips the trailing `/.` before extraction creates a regular
-file `a`. A reader that first creates parent directories makes `a` a directory and then fails or
-skips the file, leaving an empty directory `a`. A reader that renames the final `.` component
-extracts a regular file inside `a`, such as `a/_`, while other readers report an error.
+Because dot refers to its enclosing directory, `a/.` resolves only if `a` is a directory, yet POSIX
+requires extracting the member as a regular file, so creating a regular file at `a/.` is an error. A
+reader that strips the trailing `/.` creates a regular file `a`, while one that renames the final
+`.` component extracts a regular file inside `a`, such as `a/_`. One that creates parent directories
+first makes `a` a directory and then fails on or skips the file, leaving an empty directory `a`.
 
 Decision point: whether a trailing `/.` on a regular file&#x27;s name is stripped before extraction.
 Seen in: not measured, as earlier scanner versions grouped trailing `/.` with inner `.` components;
@@ -271,6 +270,6 @@ component.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>
