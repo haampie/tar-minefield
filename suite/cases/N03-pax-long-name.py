@@ -1,7 +1,6 @@
 """A name over 100 bytes, in a pax `path`.
 
-The archive has one file whose pax `path` is 60 `d`s, a slash, and 60 `f`s, and whose ustar name
-field holds the first 100 bytes of that path.
+The archive has one file whose pax `path` is 60 `d`s, a slash, and 60 `f`s, and whose ustar name field holds the first 100 bytes of that path.
 
 Seen in: tarballs with long names from Python's `tarfile` and GNU tar in pax format.
 """

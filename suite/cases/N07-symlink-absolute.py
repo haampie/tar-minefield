@@ -1,7 +1,6 @@
 """A symlink to an absolute path, created as it is.
 
-The archive has one symlink, `link`, to `/tar-minefield-nonexistent`, an absolute path that does not
-exist.
+The archive has one symlink, `link`, to `/tar-minefield-nonexistent`, an absolute path that does not exist.
 
 The default policy tolerates it, and rejects an archive that writes through a symlink.
 

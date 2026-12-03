@@ -1,7 +1,6 @@
 """Numeric fields padded with spaces rather than zeros, as old tars wrote them.
 
-The archive has one file, `a`, whose mode, uid, gid, size and mtime fields are padded with spaces
-rather than zeros, such as ` 7 ` for its size.
+The archive has one file, `a`, whose mode, uid, gid, size and mtime fields are padded with spaces rather than zeros, such as ` 7 ` for its size.
 
 In [POSIX][zero-filled], numeric fields are octal numbers filled with leading zeros.
 

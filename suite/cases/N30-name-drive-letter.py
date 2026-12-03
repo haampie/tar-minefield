@@ -3,10 +3,8 @@
 The archive has one file, named `C:/drive-letter`.
 
 Under [POSIX][resolution], `C:` is a normal directory name and `drive-letter` is a file inside it.
-On Windows, `C:/` names the root of drive C, making the path absolute. A reader may extract
-`drive-letter` inside a relative directory `C:`, write to the root of drive `C:` outside the
-destination, or strip `C:/` (just as it strips a leading `/`) and extract `drive-letter` directly in
-the destination.
+On Windows, `C:/` names the root of drive C, making the path absolute.
+A reader may extract `drive-letter` inside a relative directory `C:`, write to the root of drive `C:` outside the destination, or strip `C:/` (just as it strips a leading `/`) and extract `drive-letter` directly in the destination.
 
 Decision point: whether a drive letter makes a name absolute.
 Seen in: none of the scanned tarballs.

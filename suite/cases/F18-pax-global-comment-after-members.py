@@ -1,7 +1,6 @@
 """A global pax header with only a `comment`, after the first member.
 
-The archive has the files `a` and `b`, and between them a global header, typeflag `g`, with the one
-record `comment=after a`.
+The archive has the files `a` and `b`, and between them a global header, typeflag `g`, with the one record `comment=after a`.
 
 In [POSIX][comment], the value of a comment is ignored, so the header changes nothing for `b`.
 

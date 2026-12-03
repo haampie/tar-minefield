@@ -2,10 +2,8 @@
 
 The archive has a file `t`, a file `a`, and a symlink `a` to `t`.
 
-POSIX allows [overwriting existing files][overwritten], but `symlink()` [fails when the path already
-exists][symlink-exists], so extracting the symlink requires unlinking `a` first. A reader that
-removes the existing file extracts `a` as a symlink to `t`, whereas one that does not unlink it
-leaves the regular file `a` in place (either reporting an error or skipping the symlink).
+POSIX allows [overwriting existing files][overwritten], but `symlink()` [fails when the path already exists][symlink-exists], so extracting the symlink requires unlinking `a` first.
+A reader that removes the existing file extracts `a` as a symlink to `t`, whereas one that does not unlink it leaves the regular file `a` in place (either reporting an error or skipping the symlink).
 
 Decision point: whether a symlink replaces an earlier regular file of the same name.
 Seen in: none of the scanned tarballs.

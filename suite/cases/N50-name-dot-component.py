@@ -3,9 +3,8 @@
 The archive has one file, `c/./d`.
 
 Because [dot][dot] refers to its enclosing directory, [POSIX][resolution] resolves `c/./d` to `c/d`.
-A reader that compares member names as raw strings fails to notice that `c/./d` and `c/d` name the
-same file. The default policy tolerates `c/./d`, and treats `c/./d` and `c/d` in the same archive as
-duplicates.
+A reader that compares member names as raw strings fails to notice that `c/./d` and `c/d` name the same file.
+The default policy tolerates `c/./d`, and treats `c/./d` and `c/d` in the same archive as duplicates.
 
 Decision point: whether `.` components are normalized before comparing member names.
 Seen in: 10 of the scanned tarballs, such as besu 24.1.2 and xdaliclock 2.49.

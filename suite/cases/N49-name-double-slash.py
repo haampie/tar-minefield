@@ -2,10 +2,8 @@
 
 The archive has one file, `a//b`.
 
-POSIX creates extracted files by [pathname resolution][resolution], which treats [multiple
-consecutive slashes][slashes] as a single slash, resolving `a//b` to `a/b`. A reader that splits
-paths on every slash sees an empty path component between the slashes and fails to create it, while
-one that compares member names as raw strings fails to recognize `a//b` and `a/b` as the same path.
+POSIX creates extracted files by [pathname resolution][resolution], which treats [multiple consecutive slashes][slashes] as a single slash, resolving `a//b` to `a/b`.
+A reader that splits paths on every slash sees an empty path component between the slashes and fails to create it, while one that compares member names as raw strings fails to recognize `a//b` and `a/b` as the same path.
 The default policy tolerates `a//b`, and treats `a//b` and `a/b` in the same archive as duplicates.
 
 Decision point: whether consecutive slashes in a member name are collapsed.

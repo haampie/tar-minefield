@@ -2,9 +2,9 @@
 
 The archive has a file `a` with GNU magic and 8 NUL bytes in both the uid and gid fields.
 
-In [POSIX][uid-gid], the uid and gid fields store the file's owner and group as [zero-filled octal
-numbers][zero-filled]. Ownership is not part of the extracted tree, and some archivers leave both
-fields all-NUL instead of writing octal digits. Readers treat the empty fields as 0 or ignore them.
+In [POSIX][uid-gid], the uid and gid fields store the file's owner and group as [zero-filled octal numbers][zero-filled].
+Ownership is not part of the extracted tree, and some archivers leave both fields all-NUL instead of writing octal digits.
+Readers treat the empty fields as 0 or ignore them.
 
 Seen in: 5394 of the scanned tarballs, most of them crates.
 """

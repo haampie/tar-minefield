@@ -1,11 +1,9 @@
 """A hardlink with a long name and a long target, in a pax `path` and `linkpath` respectively.
 
-The archive has a file whose pax `path` is 120 `t`s, followed by a hardlink whose pax header sets
-`path` to 120 `h`s and `linkpath` to 120 `t`s. Their ustar fields hold the first 100 bytes of each
-name.
+The archive has a file whose pax `path` is 120 `t`s, followed by a hardlink whose pax header sets `path` to 120 `h`s and `linkpath` to 120 `t`s.
+Their ustar fields hold the first 100 bytes of each name.
 
-In [POSIX][corresponding], pax records override the corresponding ustar fields, so the hardlink is
-named with 120 `h`s and links to the file of 120 `t`s.
+In [POSIX][corresponding], pax records override the corresponding ustar fields, so the hardlink is named with 120 `h`s and links to the file of 120 `t`s.
 
 Seen in: pyDACP 1.0.1.
 """
