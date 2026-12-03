@@ -55,10 +55,10 @@ A global pax header with a `linkpath`.
 The archive starts with a global header containing `linkpath=global-target`, followed by symlinks
 `l` (with ustar linkname `header-target-l`) and `m` (with ustar linkname `header-target-m`).
 
-In POSIX, a global header applies to every subsequent member that does not override it,
-and `linkpath` overrides the ustar linkname field, making both symlinks point to
-`global-target`. A reader that ignores `linkpath` in a global header leaves `l` and `m` pointing to
-their ustar targets.
+In POSIX, a global header applies to every subsequent member that does not override it, and
+`linkpath` overrides the ustar linkname field, making both symlinks point to `global-target`. A
+reader that ignores `linkpath` in a global header leaves `l` and `m` pointing to their ustar
+targets.
 
 Decision point: whether a global `linkpath` applies.
 Seen in: none of the scanned tarballs.
@@ -367,6 +367,6 @@ See also: N21, a global pax header with a `path`.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

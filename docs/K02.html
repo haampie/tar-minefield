@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has one regular file, <code>a</code>, of typeflag <code>0</code>, with the linkname <code>target</code>.</p>
-<p><a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20linked%2Dto%20name%20is%20specified%20in%20the%20linkname%20field">POSIX</a> gives a linkname meaning only for links, and a member is extracted as a file of its <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">own type</a>, so the member is a file. This case is ambiguous only to a reader that goes by the linkname, and makes a link to <code>target</code>. The default policy tolerates it, as the readers that accept it ignore the linkname and extract the same regular file.</p>
+<p>The archive has one regular file <code>a</code> (typeflag <code>0</code>) with <code>target</code> in its linkname field.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20linked%2Dto%20name%20is%20specified%20in%20the%20linkname%20field">POSIX</a>, linkname has meaning only for links, and a member is extracted with its <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">archived file type</a>, so <code>a</code> is a regular file. A reader that infers the kind from the presence of a linkname would create a link to <code>target</code> instead. The default policy tolerates it, as readers that accept it ignore the linkname and extract the same regular file.</p>
 <p>The expected tree:</p>
 <div class="wide"><table class="tree"><colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 40%"></colgroup><tr><th>path</th><th>kind</th><th>contents</th></tr>
 <tr><td><code>a</code></td><td>file</td><td>19 bytes, sha256 <code title="bc34584905a5181d95c6e40e9230db4c9e2d85e6e73d3335837078cd12168cb9">bc345849</code></td></tr></table></div>
@@ -55,12 +55,12 @@
 
 A regular file with a link target.
 
-The archive has one regular file, `a`, of typeflag `0`, with the linkname `target`.
+The archive has one regular file `a` (typeflag `0`) with `target` in its linkname field.
 
-POSIX gives a linkname meaning only for links, and a member is extracted as a file of
-its own type, so the member is a file. This case is ambiguous only to a reader that
-goes by the linkname, and makes a link to `target`. The default policy tolerates it, as the readers
-that accept it ignore the linkname and extract the same regular file.
+In POSIX, linkname has meaning only for links, and a member is extracted with its archived file
+type, so `a` is a regular file. A reader that infers the kind from the presence of a linkname would
+create a link to `target` instead. The default policy tolerates it, as readers that accept it ignore
+the linkname and extract the same regular file.
 
 Decision point: whether a linkname makes a member a link.
 Seen in: bgen 1.1.7.
@@ -264,6 +264,6 @@ Seen in: bgen 1.1.7.
 <p>See <a href="seen-in.html#K02">the tarball</a>, with its sha256 and an example.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

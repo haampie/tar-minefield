@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has two files named <code>a</code>: the first contains <code>first</code>, the last <code>last</code>.</p>
-<p>In POSIX, existing files <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_16:~:text=In%20read%20mode%2C%20implementations%20are%20permitted%20to%20overwrite%20files%20when%20the%20archive%20has%20multiple%20members%20with%20the%20same%20name">may be overwritten</a>, but need not be. This case is ambiguous because either copy can be the file: an extractor that overwrites files keeps the last copy, and one that does not, such as GNU tar with <code>--keep-old-files</code>, keeps the first.</p>
+<p>In POSIX, existing files <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_16:~:text=In%20read%20mode%2C%20implementations%20are%20permitted%20to%20overwrite%20files%20when%20the%20archive%20has%20multiple%20members%20with%20the%20same%20name">may be overwritten</a>, but need not be. An extractor that overwrites files keeps the last copy (<code>last</code>), while one that does not (such as GNU tar with <code>--keep-old-files</code>) keeps the first (<code>first</code>).</p>
 <p><strong>Decision point:</strong> which of two members of one path is the file.</p>
 <p><strong>Seen in:</strong> fish 4.7.1, where <code>Cargo.toml</code> and <code>Cargo.lock</code> are appended again without their last newline, and logstash 8.15.2, where <code>build.rb</code> is first a license header and last the build&#x27;s date and commit. Most tarballs with duplicates, mostly from <code>cabal sdist</code>, have identical copies: the default policy rejects those too, as an implementation would have to compare the copies to tell.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,15 +54,15 @@ The same file twice, with different contents: the first copy, or the last?
 
 The archive has two files named `a`: the first contains `first`, the last `last`.
 
-In POSIX, existing files may be overwritten, but need not be. This case is ambiguous
-because either copy can be the file: an extractor that overwrites files keeps the last copy, and one
-that does not, such as GNU tar with `--keep-old-files`, keeps the first.
+In POSIX, existing files may be overwritten, but need not be. An extractor that overwrites files
+keeps the last copy (`last`), while one that does not (such as GNU tar with `--keep-old-files`)
+keeps the first (`first`).
 
 Decision point: which of two members of one path is the file.
 Seen in: fish 4.7.1, where `Cargo.toml` and `Cargo.lock` are appended again without their last
-newline, and logstash 8.15.2, where `build.rb` is first a license header and last the build&#x27;s
-date and commit. Most tarballs with duplicates, mostly from `cabal sdist`, have identical copies:
-the default policy rejects those too, as an implementation would have to compare the copies to tell.
+newline, and logstash 8.15.2, where `build.rb` is first a license header and last the build&#x27;s date
+and commit. Most tarballs with duplicates, mostly from `cabal sdist`, have identical copies: the
+default policy rejects those too, as an implementation would have to compare the copies to tell.
 
 0x000000  header: regular file, the first copy
           name     [  0,100)  &quot;a&quot; + 99 NUL
@@ -338,6 +338,6 @@ the default policy rejects those too, as an implementation would have to compare
 <p>This case is not measured in release tarballs: the scan finds the same file twice, but does not compare the contents of the copies, so it does not tell this case from S09.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a pax header with <code>size=512</code>, a GNU long name header for <code>long-name</code>, a file header named <code>short-name</code> with size 0, and finally an empty file <code>smuggled</code>.</p>
-<p>GNU&#x27;s format does not specify how pax headers and GNU long names interact, and <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20file%20shall%20be%20extracted%20as%20if%20it%20were%20a%20regular%20file">POSIX</a> does not define GNU long names: to a pure POSIX reader, the typeflag <code>L</code> header is a file of unknown type, so the pax <code>size</code> applies to it. A reader that applies <code>size=512</code> to the long name header leaves <code>smuggled</code> as a separate member. A reader that applies <code>size=512</code> to the file member consumes <code>smuggled</code>&#x27;s header as the file&#x27;s data, while one that applies <code>size=512</code> to both gives the file that data and still extracts <code>smuggled</code>. A reader that does not support GNU long names extracts the file as <code>short-name</code>. This is the bug class of GHSA-3pv8-6f4r-ffg2 (tar-rs) and CVE-2026-53655 (node-tar).</p>
+<p>GNU&#x27;s format does not specify how pax headers and GNU long names interact, and <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20file%20shall%20be%20extracted%20as%20if%20it%20were%20a%20regular%20file">POSIX</a> does not define GNU long names: to a pure POSIX reader, the typeflag <code>L</code> header is a file of unknown type, so the pax <code>size</code> applies to it. Applying <code>size=512</code> to the long name header leaves <code>smuggled</code> as a separate member. Applying it to the file member consumes <code>smuggled</code>&#x27;s header as the file&#x27;s data, while applying it to both gives the file that data and still extracts <code>smuggled</code>. Without GNU long name support, the file is extracted as <code>short-name</code>. This is the bug class of GHSA-3pv8-6f4r-ffg2 (tar-rs) and CVE-2026-53655 (node-tar).</p>
 <p><strong>Decision point:</strong> which header a pax size applies to, when another extended header follows.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,14 +55,13 @@ A pax `size` followed by a GNU long name: which of them does the size apply to?
 The archive has a pax header with `size=512`, a GNU long name header for `long-name`, a file header
 named `short-name` with size 0, and finally an empty file `smuggled`.
 
-GNU&#x27;s format does not specify how pax headers and GNU long names interact, and POSIX
-does not define GNU long names: to a pure POSIX reader, the typeflag `L` header is a file of unknown
-type, so the pax `size` applies to it. A reader that applies `size=512` to the long name header
-leaves `smuggled` as a separate member. A reader that applies `size=512` to the file member consumes
-`smuggled`&#x27;s header as the file&#x27;s data, while one that applies `size=512` to both gives the file
-that data and still extracts `smuggled`. A reader that does not support GNU long names extracts the
-file as `short-name`. This is the bug class of GHSA-3pv8-6f4r-ffg2 (tar-rs) and CVE-2026-53655
-(node-tar).
+GNU&#x27;s format does not specify how pax headers and GNU long names interact, and POSIX does not define
+GNU long names: to a pure POSIX reader, the typeflag `L` header is a file of unknown type, so the
+pax `size` applies to it. Applying `size=512` to the long name header leaves `smuggled` as a
+separate member. Applying it to the file member consumes `smuggled`&#x27;s header as the file&#x27;s data,
+while applying it to both gives the file that data and still extracts `smuggled`. Without GNU long
+name support, the file is extracted as `short-name`. This is the bug class of GHSA-3pv8-6f4r-ffg2
+(tar-rs) and CVE-2026-53655 (node-tar).
 
 Decision point: which header a pax size applies to, when another extended header follows.
 Seen in: none of the scanned tarballs.
@@ -451,6 +450,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code> whose size field starts with <code>0x81</code> followed by 512 as an 11-byte big-endian integer, then an empty file <code>smuggled</code>.</p>
-<p>In GNU&#x27;s base-256 extension, positive numbers start with <code>0x80</code> and negative numbers with <code>0xff</code>. Standard <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a> numeric fields are octal, and other leading bytes above <code>0x7f</code> are undefined. A reader that checks only the high bit and masks off the rest of the first byte reads a size of 512, consuming the next block as <code>a</code>&#x27;s data. A reader that includes the low bit of <code>0x81</code> in the value reads a size of 2^88 + 512, far past the end of the archive. A reader that expects octal digits finds none, takes the size as 0, and reads the next block as <code>smuggled</code>&#x27;s header. Finally, a reader that skips <code>a</code>&#x27;s header as invalid extracts <code>smuggled</code> alone.</p>
+<p>In GNU&#x27;s base-256 extension, positive numbers start with <code>0x80</code> and negative numbers with <code>0xff</code>. Standard <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a> numeric fields are octal, and other leading bytes above <code>0x7f</code> are undefined. A reader that checks only the high bit and masks off the rest of the first byte reads 512, consuming the next block as <code>a</code>&#x27;s data; one that keeps the low bit of <code>0x81</code> reads 2^88 + 512, far past the end of the archive. A reader that expects octal digits finds none and reads 0 (making the next block <code>smuggled</code>&#x27;s header), while one that skips <code>a</code>&#x27;s header as invalid extracts <code>smuggled</code> alone.</p>
 <p><strong>Decision point:</strong> which leading bytes mark a base-256 numeric field.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -56,12 +56,11 @@ The archive has a file `a` whose size field starts with `0x81` followed by 512 a
 big-endian integer, then an empty file `smuggled`.
 
 In GNU&#x27;s base-256 extension, positive numbers start with `0x80` and negative numbers with `0xff`.
-Standard POSIX numeric fields are octal, and other leading bytes above `0x7f` are
-undefined. A reader that checks only the high bit and masks off the rest of the first byte reads a
-size of 512, consuming the next block as `a`&#x27;s data. A reader that includes the low bit of `0x81` in
-the value reads a size of 2^88 + 512, far past the end of the archive. A reader that expects octal
-digits finds none, takes the size as 0, and reads the next block as `smuggled`&#x27;s header. Finally, a
-reader that skips `a`&#x27;s header as invalid extracts `smuggled` alone.
+Standard POSIX numeric fields are octal, and other leading bytes above `0x7f` are undefined. A
+reader that checks only the high bit and masks off the rest of the first byte reads 512, consuming
+the next block as `a`&#x27;s data; one that keeps the low bit of `0x81` reads 2^88 + 512, far past the
+end of the archive. A reader that expects octal digits finds none and reads 0 (making the next block
+`smuggled`&#x27;s header), while one that skips `a`&#x27;s header as invalid extracts `smuggled` alone.
 
 Decision point: which leading bytes mark a base-256 numeric field.
 Seen in: none of the scanned tarballs.
@@ -285,6 +284,6 @@ See also: F56, a size in base-256, and F30, a base-256 size that wraps around.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

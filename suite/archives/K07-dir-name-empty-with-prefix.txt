@@ -4,8 +4,8 @@ A directory with an empty name field and a prefix.
 
 The archive has one directory (typeflag `5`) with an empty name field and `dir` in its prefix field.
 
-Under POSIX, joining the prefix, `/`, and the empty name field yields `dir/`. Both the
-typeflag and the trailing slash identify the member as the directory `dir`.
+Under POSIX, joining the prefix, `/`, and the empty name field yields `dir/`. Both the typeflag and
+the trailing slash identify the member as the directory `dir`.
 
 Seen in: not measured, as the scanner does not record an empty name field. In ustar mode, Python's
 `tarfile` puts the path in the prefix field and leaves the name field empty for any directory whose

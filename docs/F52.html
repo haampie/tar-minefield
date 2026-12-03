@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a header of typeflag <code>V</code>, in the GNU format, with the name <code>label</code> and the size 0, then a file <code>a</code>.</p>
-<p>GNU&#x27;s format has the label of an archive as its first header, of typeflag <code>V</code>, which is not a file. In POSIX, the typeflags <code>A</code> to <code>Z</code> are reserved for <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=are%20reserved%20for%20custom%20implementations">custom implementations</a>, and a reader that does not recognize one extracts the member <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20file%20shall%20be%20extracted%20as%20if%20it%20were%20a%20regular%20file">as a regular file</a>. This case is ambiguous because the tree is either <code>a</code> alone, if the label is skipped, or <code>a</code> and an empty file <code>label</code>, if the label is extracted as a regular file.</p>
+<p>The archive has a GNU-format volume label header (typeflag <code>V</code>) named <code>label</code> with size 0, followed by a file <code>a</code>.</p>
+<p>In GNU&#x27;s format, typeflag <code>V</code> stores an archive label rather than a file. In POSIX, typeflags <code>A</code> to <code>Z</code> are reserved for <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=are%20reserved%20for%20custom%20implementations">custom implementations</a>, and members of an unrecognized typeflag are extracted <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20file%20shall%20be%20extracted%20as%20if%20it%20were%20a%20regular%20file">as regular files</a>. A reader that skips the label extracts only <code>a</code>, while one that extracts it as a regular file creates an empty file <code>label</code> alongside <code>a</code>.</p>
 <p><strong>Decision point:</strong> whether a volume label is extracted.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,14 +52,13 @@
 
 A GNU volume label, typeflag `V`: a file, or skipped?
 
-The archive has a header of typeflag `V`, in the GNU format, with the name `label` and the size 0,
-then a file `a`.
+The archive has a GNU-format volume label header (typeflag `V`) named `label` with size 0, followed
+by a file `a`.
 
-GNU&#x27;s format has the label of an archive as its first header, of typeflag `V`, which is not a file.
-In POSIX, the typeflags `A` to `Z` are reserved for custom implementations, and a
-reader that does not recognize one extracts the member as a regular file. This case
-is ambiguous because the tree is either `a` alone, if the label is skipped, or `a` and an empty file
-`label`, if the label is extracted as a regular file.
+In GNU&#x27;s format, typeflag `V` stores an archive label rather than a file. In POSIX, typeflags `A` to
+`Z` are reserved for custom implementations, and members of an unrecognized typeflag are extracted
+as regular files. A reader that skips the label extracts only `a`, while one that extracts it as a
+regular file creates an empty file `label` alongside `a`.
 
 Decision point: whether a volume label is extracted.
 Seen in: none of the scanned tarballs.
@@ -318,6 +317,6 @@ See also: F16, an unknown typeflag with a size.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a/f</code>, followed by a file <code>a</code>, with no directory member for <code>a</code>.</p>
-<p>Extracting <code>a/f</code> requires <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=if%20intermediate%20directories%20are%20necessary%20to%20extract%20an%20archive%20member">creating the parent directory</a> <code>a</code>. The next member is a regular file at the same path <code>a</code>. In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">POSIX</a>, each member is extracted with its archived file type and existing files <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=existing%20files%20in%20the%20destination%20hierarchy%20shall%20be%20overwritten%20only%20when%20all%20permission">may be overwritten</a>, but POSIX does not say whether a regular file can replace a non-empty directory. A reader that removes the directory to extract the file leaves only the file <code>a</code>, losing <code>a/f</code>. A reader that keeps the directory and ignores the conflicting file leaves <code>a/f</code>, while other readers report an error.</p>
+<p>Extracting <code>a/f</code> requires <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=if%20intermediate%20directories%20are%20necessary%20to%20extract%20an%20archive%20member">creating the parent directory</a> <code>a</code>. The next member is a regular file at the same path <code>a</code>. In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">POSIX</a>, each member is extracted with its archived file type and existing files <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=existing%20files%20in%20the%20destination%20hierarchy%20shall%20be%20overwritten%20only%20when%20all%20permission">may be overwritten</a>, but POSIX does not say whether a regular file can replace a non-empty directory. Removing the directory to extract the file leaves only <code>a</code> (losing <code>a/f</code>), whereas keeping the directory and skipping the conflicting file leaves <code>a/f</code>.</p>
 <p><strong>Decision point:</strong> whether a regular file replaces a non-empty directory.</p>
 <p><strong>Seen in:</strong> not measured, as earlier scanner versions only compared explicit member names, and <code>a</code> is an implicit directory.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,12 +54,11 @@ A file inside an implicit directory, followed by a regular file at that director
 
 The archive has a file `a/f`, followed by a file `a`, with no directory member for `a`.
 
-Extracting `a/f` requires creating the parent directory `a`. The next member is a
-regular file at the same path `a`. In POSIX, each member is extracted with its archived
-file type and existing files may be overwritten, but POSIX does not say whether a
-regular file can replace a non-empty directory. A reader that removes the directory to extract the
-file leaves only the file `a`, losing `a/f`. A reader that keeps the directory and ignores the
-conflicting file leaves `a/f`, while other readers report an error.
+Extracting `a/f` requires creating the parent directory `a`. The next member is a regular file at
+the same path `a`. In POSIX, each member is extracted with its archived file type and existing files
+may be overwritten, but POSIX does not say whether a regular file can replace a non-empty directory.
+Removing the directory to extract the file leaves only `a` (losing `a/f`), whereas keeping the
+directory and skipping the conflicting file leaves `a/f`.
 
 Decision point: whether a regular file replaces a non-empty directory.
 Seen in: not measured, as earlier scanner versions only compared explicit member names, and `a` is
@@ -356,6 +355,6 @@ file.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

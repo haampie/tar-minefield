@@ -55,10 +55,10 @@ An unknown typeflag with a size: data, or no data?
 The archive has a member `unknown` with an undefined typeflag `Z` and size 512. The 512-byte block
 after its header is a valid header for an empty file `smuggled`.
 
-Under POSIX, an unrecognized typeflag is extracted as a regular file, making the
-next 512 bytes `unknown`&#x27;s data. A reader that instead skips unknown member types must decide
-whether `Z` carries data: skipping 512 bytes of data extracts nothing, whereas assuming `Z` has no
-data treats the next block as `smuggled`&#x27;s header.
+Under POSIX, an unrecognized typeflag is extracted as a regular file, making the next 512 bytes
+`unknown`&#x27;s data. A reader that instead skips unknown member types must decide whether `Z` carries
+data: skipping 512 bytes of data extracts nothing, whereas assuming `Z` has no data treats the next
+block as `smuggled`&#x27;s header.
 
 Decision point: whether an unknown typeflag has data.
 Seen in: none of the scanned tarballs.
@@ -277,6 +277,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

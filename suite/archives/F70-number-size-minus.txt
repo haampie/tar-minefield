@@ -5,9 +5,9 @@ A size field starting with a minus sign.
 The archive has a file `a` with `-0000001000` in its size field, followed by an empty file
 `smuggled`.
 
-In POSIX, numeric fields are unsigned octal numbers filled with leading zeros. If a
-lenient reader skips the minus sign, the size is octal 1000 (512) and the next block becomes `a`'s
-data. If the reader stops at the sign, the size is 0 and the next block is `smuggled`'s header.
+In POSIX, numeric fields are unsigned octal numbers filled with leading zeros. If a lenient reader
+skips the minus sign, the size is octal 1000 (512) and the next block becomes `a`'s data. If the
+reader stops at the sign, the size is 0 and the next block is `smuggled`'s header.
 
 Decision point: whether a numeric field may have a sign.
 Seen in: none of the scanned tarballs.

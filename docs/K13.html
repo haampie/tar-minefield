@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code> whose mode field encodes octal 755 in base-256: a leading <code>0x80</code> byte followed by a 7-byte big-endian integer.</p>
-<p>GNU tar uses base-256 for numbers that overflow their octal field, such as large file sizes or user IDs. Because a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20mode%20field%20provides%2012%20bits">12-bit mode</a> always fits in four octal digits, archivers do not need base-256 for the mode field, and some readers support base-256 only for sizes or IDs. A reader that accepts base-256 in every numeric field extracts <code>a</code> as executable. A reader that expects octal digits in the mode field does not find any and extracts <code>a</code> as non-executable, while others report an error.</p>
+<p>GNU tar uses base-256 for numbers that overflow their octal field, such as large file sizes or user IDs. Because a <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20mode%20field%20provides%2012%20bits">12-bit mode</a> always fits in four octal digits, archivers do not need base-256 for the mode field, and some readers support base-256 only for sizes or IDs. A reader that accepts base-256 in every numeric field extracts <code>a</code> as executable; one that expects octal digits finds none and extracts <code>a</code> as non-executable.</p>
 <p><strong>Decision point:</strong> whether base-256 encoding is accepted in the mode field.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -56,10 +56,10 @@ The archive has a file `a` whose mode field encodes octal 755 in base-256: a lea
 followed by a 7-byte big-endian integer.
 
 GNU tar uses base-256 for numbers that overflow their octal field, such as large file sizes or user
-IDs. Because a 12-bit mode always fits in four octal digits, archivers do not need base-256
-for the mode field, and some readers support base-256 only for sizes or IDs. A reader that accepts
-base-256 in every numeric field extracts `a` as executable. A reader that expects octal digits in
-the mode field does not find any and extracts `a` as non-executable, while others report an error.
+IDs. Because a 12-bit mode always fits in four octal digits, archivers do not need base-256 for the
+mode field, and some readers support base-256 only for sizes or IDs. A reader that accepts base-256
+in every numeric field extracts `a` as executable; one that expects octal digits finds none and
+extracts `a` as non-executable.
 
 Decision point: whether base-256 encoding is accepted in the mode field.
 Seen in: none of the scanned tarballs.
@@ -268,6 +268,6 @@ See also: F56, a size in base-256, and F80, a uid in base-256.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

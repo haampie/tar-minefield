@@ -58,11 +58,10 @@ A ustar prefix and name under a pax header that has no `path` record.
 The archive has one file with `p` in its prefix field, `a` in its name field, and a pax header
 containing only `mtime=1`.
 
-Each pax record overrides only its corresponding ustar field, while any remaining
-attribute falls back to the ustar header. Because the pax header has no `path`
-record, the pathname still comes from concatenating the ustar prefix, `/`, and name:
-`p/a`. A reader that ignores the ustar prefix whenever a pax header is present extracts `a` at the
-top level instead.
+Each pax record overrides only its corresponding ustar field, while any remaining attribute falls
+back to the ustar header. Because the pax header has no `path` record, the pathname still comes from
+concatenating the ustar prefix, `/`, and name: `p/a`. A reader that ignores the ustar prefix
+whenever a pax header is present extracts `a` at the top level instead.
 
 Seen in: 32 of the scanned tarballs, such as clamav 1.5.4 and Audacity 4.0.0, have members with a
 ustar prefix and a pax header without `path`.
@@ -356,6 +355,6 @@ See also: N04, a name split across prefix and name, and N03, a long name in a pa
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -55,10 +55,10 @@ A size with a NUL before its digits, which takes the next header for its data.
 The archive has a file `a` whose size field starts with a NUL followed by `0000001000` and a NUL,
 then an empty file `smuggled`.
 
-In POSIX, numeric fields are leading-zero-filled octal numbers terminated
-by a space or a NUL. If a lenient reader skips the leading NUL, the size is octal 1000 (512) and the
-next block is consumed as `a`&#x27;s data; if the reader stops at the first NUL, the size is 0 and the
-next block is `smuggled`&#x27;s header.
+In POSIX, numeric fields are leading-zero-filled octal numbers terminated by a space or a NUL. If a
+lenient reader skips the leading NUL, the size is octal 1000 (512) and the next block is consumed as
+`a`&#x27;s data; if the reader stops at the first NUL, the size is 0 and the next block is `smuggled`&#x27;s
+header.
 
 Decision point: how a numeric field with a NUL before its digits is read.
 Seen in: none of the scanned tarballs.
@@ -277,6 +277,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

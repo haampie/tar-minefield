@@ -57,10 +57,10 @@ A pax `path` value containing an equals sign: `a=b`.
 The archive has one file with `path=a=b` in its pax header and `header-name` in its ustar name
 field.
 
-In a pax record `&lt;length&gt; &lt;key&gt;=&lt;value&gt;`, followed by a newline, the keyword cannot
-contain an equals sign. The first `=` therefore separates the keyword from the
-value, giving `path` the value `a=b`. A reader that splits on the last `=` instead sees an unknown
-key `path=a` and falls back to `header-name`.
+In a pax record `&lt;length&gt; &lt;key&gt;=&lt;value&gt;`, followed by a newline, the keyword cannot contain an
+equals sign. The first `=` therefore separates the keyword from the value, giving `path` the value
+`a=b`. A reader that splits on the last `=` instead sees an unknown key `path=a` and falls back to
+`header-name`.
 
 Seen in: not measured, as the scanner does not record member names.
 
@@ -338,6 +338,6 @@ Seen in: not measured, as the scanner does not record member names.
 <p>This case is not measured in release tarballs: the scan does not report a feature of it on its own.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

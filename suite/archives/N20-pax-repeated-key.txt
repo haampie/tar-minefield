@@ -5,9 +5,9 @@ One pax key twice in one extended header.
 The archive has one file with both `path=first` and `path=second` in its pax header, and
 `header-name` in its ustar name field.
 
-When records in the same pax header conflict, POSIX gives precedence to the last one,
-making the filename `second`. However, some readers keep the first record (`first`) or discard the
-conflicting records and fall back to `header-name`.
+When records in the same pax header conflict, POSIX gives precedence to the last one, making the
+filename `second`. However, some readers keep the first record (`first`) or discard the conflicting
+records and fall back to `header-name`.
 
 Decision point: which of two values of one key applies.
 Seen in: libmygpo-qt 1.2.0, with xattr keys.

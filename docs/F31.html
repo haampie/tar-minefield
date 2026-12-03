@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has one file, <code>a</code>, whose pax header sets <code>SCHILY.xattr.user.data</code> to the two non-UTF-8 bytes <code>\xff\xfe</code>.</p>
-<p>Under <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20extended%20header%20records%20shall%20be%20encoded%20according%20to%20the%20ISO%2FIEC%2010646%2D1%3A2020%20standard%20UTF%2D8%20encoding">POSIX</a>, pax records are encoded in UTF-8 except for path and name records under <code>hdrcharset=BINARY</code>. However, extended attributes are arbitrary byte strings: star stores raw bytes in <code>SCHILY.xattr.*</code>, and libarchive writes both <code>LIBARCHIVE.xattr.*</code> (in base64) and <code>SCHILY.xattr.*</code> (raw bytes). Because extended attributes are not part of the extracted tree, readers that ignore them can skip the record without UTF-8 decoding, and every implementation must extract <code>a</code>.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20extended%20header%20records%20shall%20be%20encoded%20according%20to%20the%20ISO%2FIEC%2010646%2D1%3A2020%20standard%20UTF%2D8%20encoding">POSIX</a>, pax records are encoded in UTF-8 except for path and name records under <code>hdrcharset=BINARY</code>. Extended attributes, though, are arbitrary byte strings: star stores raw bytes in <code>SCHILY.xattr.*</code>, and libarchive writes both <code>LIBARCHIVE.xattr.*</code> (in base64) and <code>SCHILY.xattr.*</code> (raw bytes). Because extended attributes are not part of the extracted tree, readers can skip the record without UTF-8 decoding.</p>
 <p>The expected tree:</p>
 <div class="wide"><table class="tree"><colgroup><col style="width: 40%"><col style="width: 20%"><col style="width: 40%"></colgroup><tr><th>path</th><th>kind</th><th>contents</th></tr>
 <tr><td><code>a</code></td><td>file</td><td>2 bytes, sha256 <code title="87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7">87428fc5</code></td></tr></table></div>
@@ -57,12 +57,11 @@ An xattr in a pax header whose value is not UTF-8, as libarchive and star write 
 The archive has one file, `a`, whose pax header sets `SCHILY.xattr.user.data` to the two non-UTF-8
 bytes `\xff\xfe`.
 
-Under POSIX, pax records are encoded in UTF-8 except for path and name records under
-`hdrcharset=BINARY`. However, extended attributes are arbitrary byte strings: star stores raw bytes
+In POSIX, pax records are encoded in UTF-8 except for path and name records under
+`hdrcharset=BINARY`. Extended attributes, though, are arbitrary byte strings: star stores raw bytes
 in `SCHILY.xattr.*`, and libarchive writes both `LIBARCHIVE.xattr.*` (in base64) and
 `SCHILY.xattr.*` (raw bytes). Because extended attributes are not part of the extracted tree,
-readers that ignore them can skip the record without UTF-8 decoding, and every implementation must
-extract `a`.
+readers can skip the record without UTF-8 decoding.
 
 Seen in: 31 release tarballs, such as R 4.5.2, Minion 10.31 and keepassxc 2.7.8, all in
 `SCHILY.xattr.*`. No tarball scanned for it has another pax value that is not UTF-8, apart from
@@ -352,6 +351,6 @@ names.
 <p>See <a href="seen-in.html#F31">a sample of these 31 tarballs</a>, with the sha256 of each and an example from it.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -54,10 +54,10 @@ The POSIX magic with a version that is neither `&quot;00&quot;` nor NULs.
 
 The archive has one file, `a`, with magic `&quot;ustar\0&quot;` and version `&quot;01&quot;`.
 
-In POSIX, the version field is `&quot;00&quot;`. The default policy also tolerates two NULs, as
-written by some Java archivers, but rejects any other version. A reader may ignore the version and
-parse the header as ustar, reject the header as an unknown format, or fall back to treating it as a
-v7 header without the ustar fields.
+In POSIX, the version field is `&quot;00&quot;`. The default policy also tolerates two NULs, as written by
+some Java archivers, but rejects any other version. A reader may ignore the version and parse the
+header as ustar, reject the header as an unknown format, or fall back to treating it as a v7 header
+without the ustar fields.
 
 Decision point: which format the header is in.
 Seen in: none of the scanned tarballs.
@@ -266,6 +266,6 @@ See also: F05, the POSIX magic with NULs for its version, which is tolerated.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

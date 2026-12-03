@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a GNU long name <code>from-gnu</code>, then a pax header with only an <code>mtime</code>, then the member, whose header has the name <code>from-header</code>.</p>
-<p>GNU long names and pax headers are two ways of extending the next header, and neither format specifies how the two interact. This case is ambiguous because the long name applies either to the next header, the pax header, and is lost, or to the next member, which is then <code>from-gnu</code> rather than <code>from-header</code>.</p>
+<p>The archive has a GNU long name header for <code>from-gnu</code>, a pax header with only an <code>mtime</code>, and a file whose ustar header gives the name <code>from-header</code>.</p>
+<p>GNU long names and pax headers are two ways of extending the next header, and neither format specifies how they interact. If the long name applies to the following pax header, it is lost and the file is <code>from-header</code>; if it carries through to the file member, the file is <code>from-gnu</code>.</p>
 <p><strong>Decision point:</strong> whether a GNU long name applies to the next header or to the next member.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,13 +52,12 @@
 
 A GNU long name, then a pax header, then the member: which of them does the long name apply to?
 
-The archive has a GNU long name `from-gnu`, then a pax header with only an `mtime`, then the member,
-whose header has the name `from-header`.
+The archive has a GNU long name header for `from-gnu`, a pax header with only an `mtime`, and a file
+whose ustar header gives the name `from-header`.
 
 GNU long names and pax headers are two ways of extending the next header, and neither format
-specifies how the two interact. This case is ambiguous because the long name applies either to the
-next header, the pax header, and is lost, or to the next member, which is then `from-gnu` rather
-than `from-header`.
+specifies how they interact. If the long name applies to the following pax header, it is lost and
+the file is `from-header`; if it carries through to the file member, the file is `from-gnu`.
 
 Decision point: whether a GNU long name applies to the next header or to the next member.
 Seen in: none of the scanned tarballs.
@@ -432,6 +431,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

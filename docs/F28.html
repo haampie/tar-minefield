@@ -58,11 +58,10 @@ A newline in a pax `comment`, which split on lines leaves a `size` record.
 The archive has a file `a` with size 0 in its ustar header and a single `comment` record containing
 `x\n12 size=512` in its pax header, followed by an empty file `smuggled`.
 
-Because pax records are delimited by their byte length, a comment may contain newlines, and
-POSIX requires ignoring every `comment` record. The file `a` therefore keeps its ustar
-size of 0, and the next block is `smuggled`&#x27;s header. A reader that splits the pax payload on
-newlines instead of using record lengths sees a spurious `size=512` record and consumes `smuggled`&#x27;s
-header as `a`&#x27;s data.
+Because pax records are delimited by their byte length, a comment may contain newlines, and POSIX
+requires ignoring every `comment` record. The file `a` therefore keeps its ustar size of 0, and the
+next block is `smuggled`&#x27;s header. A reader that splits the pax payload on newlines instead of using
+record lengths sees a spurious `size=512` record and consumes `smuggled`&#x27;s header as `a`&#x27;s data.
 
 Seen in: none of the scanned tarballs. Newlines in pax values are only in xattrs, such as Minion
 10.31, which the default policy accepts as xattrs are not extracted.
@@ -366,6 +365,6 @@ Seen in: none of the scanned tarballs. Newlines in pax values are only in xattrs
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file <code>a</code>, a header for a 512-byte file <code>b</code> with an invalid checksum of 0, a 512-byte block (<code>b</code>&#x27;s data) that forms a valid header for an empty file <code>smuggled</code>, and finally a file <code>c</code>.</p>
-<p>In POSIX, a header&#x27;s <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20simple%20sum%20of%20all%20octets%20in%20the%20header%20logical%20record">checksum</a> is the sum of its bytes, and the behavior on a checksum mismatch is unspecified. A reader that treats a bad header as the end of the archive stops and extracts only <code>a</code>. A reader that scans forward for the next block with a valid checksum lands on <code>smuggled</code> and extracts <code>a</code>, <code>smuggled</code> and <code>c</code>. A reader that does not verify checksums extracts <code>a</code>, <code>b</code> and <code>c</code>.</p>
+<p>In POSIX, a header&#x27;s <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20simple%20sum%20of%20all%20octets%20in%20the%20header%20logical%20record">checksum</a> is the sum of its bytes, and the behavior on a mismatch is unspecified. A reader that stops at the bad header extracts only <code>a</code>; one that scans forward to the next block with a valid checksum (<code>smuggled</code>&#x27;s header) extracts <code>a</code>, <code>smuggled</code> and <code>c</code>; one that does not verify checksums extracts <code>a</code>, <code>b</code> and <code>c</code>.</p>
 <p><strong>Decision point:</strong> what a reader does after a header whose checksum is wrong.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -56,11 +56,10 @@ The archive has a file `a`, a header for a 512-byte file `b` with an invalid che
 512-byte block (`b`&#x27;s data) that forms a valid header for an empty file `smuggled`, and finally a
 file `c`.
 
-In POSIX, a header&#x27;s checksum is the sum of its bytes, and the behavior on a
-checksum mismatch is unspecified. A reader that treats a bad header as the end of the archive stops
-and extracts only `a`. A reader that scans forward for the next block with a valid checksum lands on
-`smuggled` and extracts `a`, `smuggled` and `c`. A reader that does not verify checksums extracts
-`a`, `b` and `c`.
+In POSIX, a header&#x27;s checksum is the sum of its bytes, and the behavior on a mismatch is
+unspecified. A reader that stops at the bad header extracts only `a`; one that scans forward to the
+next block with a valid checksum (`smuggled`&#x27;s header) extracts `a`, `smuggled` and `c`; one that
+does not verify checksums extracts `a`, `b` and `c`.
 
 Decision point: what a reader does after a header whose checksum is wrong.
 Seen in: none of the scanned tarballs.
@@ -444,6 +443,6 @@ See also: F06, a checksum that matches only as a signed sum.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

@@ -55,10 +55,10 @@ A NUL inside a pax `path`.
 The archive has one file with `path=a\0b` in its pax header and `header-name` in its ustar name
 field.
 
-In POSIX, every byte in a pax value is data, so the path contains an embedded
-NUL and pax bypasses the file by default. Readers that do not reject the
-archive either truncate the path at the NUL to `a`, replace the NUL to form a name like `a_b`, or
-discard the pax record and fall back to `header-name`.
+In POSIX, every byte in a pax value is data, so the path contains an embedded NUL and pax bypasses
+the file by default. Readers that do not reject the archive either truncate the path at the NUL to
+`a`, replace the NUL to form a name like `a_b`, or discard the pax record and fall back to
+`header-name`.
 
 Decision point: where a pax path ends.
 Seen in: none of the scanned tarballs.
@@ -347,6 +347,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

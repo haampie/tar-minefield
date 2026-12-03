@@ -54,11 +54,10 @@ A name that starts with a drive letter, `C:/drive-letter`.
 
 The archive has one file, named `C:/drive-letter`.
 
-Under POSIX, `C:` is a normal directory name and `drive-letter` is a file inside it.
-On Windows, `C:/` names the root of drive C, making the path absolute. A reader may extract
-`drive-letter` inside a relative directory `C:`, write to the root of drive `C:` outside the
-destination, or strip `C:/` (just as it strips a leading `/`) and extract `drive-letter` directly in
-the destination.
+Under POSIX, `C:` is a normal directory name and `drive-letter` is a file inside it. On Windows,
+`C:/` names the root of drive C, making the path absolute. A reader may extract `drive-letter`
+inside a relative directory `C:`, write to the root of drive `C:` outside the destination, or strip
+`C:/` (just as it strips a leading `/`) and extract `drive-letter` directly in the destination.
 
 Decision point: whether a drive letter makes a name absolute.
 Seen in: none of the scanned tarballs.
@@ -267,6 +266,6 @@ See also: N12, an absolute name.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

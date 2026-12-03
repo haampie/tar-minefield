@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has two GNU long name headers, with <code>first</code> and <code>second</code>, then the member, whose header has GNU&#x27;s magic and the name <code>header-name</code>.</p>
-<p>GNU&#x27;s format does not say what two long names for one member mean. In POSIX, the typeflags <code>A</code> to <code>Z</code> are reserved for <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=are%20reserved%20for%20custom%20implementations">custom implementations</a>, and a reader that does not recognize one extracts that header <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20file%20shall%20be%20extracted%20as%20if%20it%20were%20a%20regular%20file">as a regular file</a>. This case is ambiguous because a reader that knows GNU long names extracts the member either as <code>first</code> or as <code>second</code>. A reader that discards both long names extracts <code>header-name</code>, and one that applies each long name to the next header extracts a file <code>first</code> that contains <code>second</code>, then <code>header-name</code>.</p>
+<p>The archive has two GNU long name headers (<code>first</code> and <code>second</code>), followed by a file with GNU magic and <code>header-name</code> in its ustar name field.</p>
+<p>GNU&#x27;s format does not define what two consecutive long name headers mean. In POSIX, typeflags <code>A</code> to <code>Z</code> are reserved for <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=are%20reserved%20for%20custom%20implementations">custom implementations</a>, and members of an unrecognized typeflag are extracted <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=the%20file%20shall%20be%20extracted%20as%20if%20it%20were%20a%20regular%20file">as regular files</a>. Readers that support GNU long names may extract the file as <code>first</code>, <code>second</code>, or <code>header-name</code> (discarding both). A reader that applies the first long name to the second header instead extracts a file <code>first</code> containing <code>second</code>, followed by <code>header-name</code>.</p>
 <p><strong>Decision point:</strong> which of two GNU long names applies.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,15 +52,14 @@
 
 Two GNU long names for one member: the first, the last, or the header&#x27;s?
 
-The archive has two GNU long name headers, with `first` and `second`, then the member, whose header
-has GNU&#x27;s magic and the name `header-name`.
+The archive has two GNU long name headers (`first` and `second`), followed by a file with GNU magic
+and `header-name` in its ustar name field.
 
-GNU&#x27;s format does not say what two long names for one member mean. In POSIX, the typeflags `A` to
-`Z` are reserved for custom implementations, and a reader that does not recognize one
-extracts that header as a regular file. This case is ambiguous because a reader that
-knows GNU long names extracts the member either as `first` or as `second`. A reader that discards
-both long names extracts `header-name`, and one that applies each long name to the next header
-extracts a file `first` that contains `second`, then `header-name`.
+GNU&#x27;s format does not define what two consecutive long name headers mean. In POSIX, typeflags `A` to
+`Z` are reserved for custom implementations, and members of an unrecognized typeflag are extracted
+as regular files. Readers that support GNU long names may extract the file as `first`, `second`, or
+`header-name` (discarding both). A reader that applies the first long name to the second header
+instead extracts a file `first` containing `second`, followed by `header-name`.
 
 Decision point: which of two GNU long names applies.
 Seen in: none of the scanned tarballs.
@@ -439,6 +438,6 @@ See also: N09, two pax extended headers for one member.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

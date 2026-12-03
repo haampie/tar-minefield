@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a file with two pax records. The first has the key <code>pa</code>, a NUL and <code>th</code>, and the value <code>x</code>; the second is <code>path=renamed</code>. The file&#x27;s ustar header gives the name <code>header-name</code>.</p>
-<p>Because pax records are framed by their <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20%3Clength%3E%20field%20shall%20be%20the%20decimal%20length%20of%20the%20extended%20header%20record%20in%20octets">byte length</a>, a length-based parser treats the first key as unknown and applies the following <code>path=renamed</code> record. A reader that stops parsing the pax payload at the first NUL, or discards any pax header containing a NUL, loses <code>path=renamed</code> and extracts <code>header-name</code>. Other readers report an error. Binary xattr values contain NUL bytes in some published tarballs, and a reader must still apply the records that follow them, but a NUL in a key has no meaning, so a strict parser rejects it.</p>
+<p>Because pax records are framed by their <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_03:~:text=The%20%3Clength%3E%20field%20shall%20be%20the%20decimal%20length%20of%20the%20extended%20header%20record%20in%20octets">byte length</a>, a length-based parser treats the first key as unknown and applies <code>path=renamed</code>. A reader that stops at the first NUL or discards any pax header containing a NUL loses <code>path=renamed</code> and extracts <code>header-name</code>. NUL bytes occur in binary xattr values in published tarballs, and the records after them still apply; a NUL in a key is meaningless, so a strict parser rejects it.</p>
 <p><strong>Decision point:</strong> whether a NUL in a pax key truncates or invalidates the pax header.</p>
 <p><strong>Seen in:</strong> not measured, as the scanner records only the 8 most common pax keys per tarball; none of those contains a NUL, and 9 scanned tarballs have additional keys.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -55,12 +55,11 @@ A NUL byte inside a pax key, before a `path` record.
 The archive has a file with two pax records. The first has the key `pa`, a NUL and `th`, and the
 value `x`; the second is `path=renamed`. The file&#x27;s ustar header gives the name `header-name`.
 
-Because pax records are framed by their byte length, a length-based parser treats
-the first key as unknown and applies the following `path=renamed` record. A reader that stops
-parsing the pax payload at the first NUL, or discards any pax header containing a NUL, loses
-`path=renamed` and extracts `header-name`. Other readers report an error. Binary xattr values
-contain NUL bytes in some published tarballs, and a reader must still apply the records that follow
-them, but a NUL in a key has no meaning, so a strict parser rejects it.
+Because pax records are framed by their byte length, a length-based parser treats the first key as
+unknown and applies `path=renamed`. A reader that stops at the first NUL or discards any pax header
+containing a NUL loses `path=renamed` and extracts `header-name`. NUL bytes occur in binary xattr
+values in published tarballs, and the records after them still apply; a NUL in a key is meaningless,
+so a strict parser rejects it.
 
 Decision point: whether a NUL in a pax key truncates or invalidates the pax header.
 Seen in: not measured, as the scanner records only the 8 most common pax keys per tarball; none of
@@ -358,6 +357,6 @@ See also: F59, a NUL in an xattr value, which the default policy accepts, and N1
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

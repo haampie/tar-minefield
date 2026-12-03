@@ -57,11 +57,11 @@ A regular file with a `linkpath` record in its pax header.
 
 The archive has a regular file `a` (typeflag `0`) whose pax header contains `linkpath=target`.
 
-A pax `linkpath` record overrides the ustar linkname field, which POSIX
-defines only for hardlinks and symlinks. Because a member is extracted according to its
-typeflag, `a` is a regular file. A reader that infers the member kind from the presence
-of a link target would create a link to `target` instead. The default policy tolerates it, as the
-readers that accept it ignore `linkpath` and extract the same regular file.
+A pax `linkpath` record overrides the ustar linkname field, which POSIX defines only for hardlinks
+and symlinks. Because a member is extracted according to its typeflag, `a` is a regular file. A
+reader that infers the member kind from the presence of a link target would create a link to
+`target` instead. The default policy tolerates it, as the readers that accept it ignore `linkpath`
+and extract the same regular file.
 
 Decision point: whether a pax `linkpath` turns a regular file into a link.
 Seen in: none of the scanned tarballs.
@@ -355,6 +355,6 @@ See also: K02, a regular file with a ustar linkname.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

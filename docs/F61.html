@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has three files, <code>a</code>, <code>b</code> and <code>c</code>, with <code>0000008</code> in <code>b</code>&#x27;s uid field.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a>, numeric fields are leading-zero-filled octal numbers, so 8 is invalid. A file&#x27;s <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20uid%20and%20gid%20fields%20are%20the%20user%20and%20group%20ID%20of%20the%20owner%20and%20group%20of%20the%20file">owner</a> is not part of the extracted tree, yet the uid field is still part of the header. A reader that ignores the uid or stops parsing it at the 8 extracts <code>a</code>, <code>b</code> and <code>c</code>. A reader that treats a header with an invalid number as the end of the archive stops and extracts only <code>a</code>. Other readers reject the archive.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a>, numeric fields are leading-zero-filled octal numbers, so 8 is invalid. A file&#x27;s <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=The%20uid%20and%20gid%20fields%20are%20the%20user%20and%20group%20ID%20of%20the%20owner%20and%20group%20of%20the%20file">owner</a> is not part of the extracted tree, yet the uid field is still part of the header. A reader that ignores the uid or stops at the 8 extracts <code>a</code>, <code>b</code> and <code>c</code>, while one that treats a header with an invalid number as the end of the archive stops after <code>a</code>.</p>
 <p><strong>Decision point:</strong> whether a header with a non-octal uid is valid.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,11 +54,10 @@ A uid with the digit 8, in a header after the first member.
 
 The archive has three files, `a`, `b` and `c`, with `0000008` in `b`&#x27;s uid field.
 
-In POSIX, numeric fields are leading-zero-filled octal numbers, so 8 is invalid. A
-file&#x27;s owner is not part of the extracted tree, yet the uid field is still part of the
-header. A reader that ignores the uid or stops parsing it at the 8 extracts `a`, `b` and `c`. A
-reader that treats a header with an invalid number as the end of the archive stops and extracts only
-`a`. Other readers reject the archive.
+In POSIX, numeric fields are leading-zero-filled octal numbers, so 8 is invalid. A file&#x27;s owner is
+not part of the extracted tree, yet the uid field is still part of the header. A reader that ignores
+the uid or stops at the 8 extracts `a`, `b` and `c`, while one that treats a header with an invalid
+number as the end of the archive stops after `a`.
 
 Decision point: whether a header with a non-octal uid is valid.
 Seen in: none of the scanned tarballs.
@@ -437,6 +436,6 @@ See also: F37, a size with the digit 9, and F47, a bad checksum after the first 
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

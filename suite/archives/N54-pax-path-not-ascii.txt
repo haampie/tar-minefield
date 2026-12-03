@@ -5,10 +5,10 @@ A non-ASCII UTF-8 pax `path`.
 The archive has one file with `path=日本語/café.txt` (encoded in UTF-8) in its pax header and
 `nihongo/cafe.txt` in its ustar name field.
 
-In POSIX, pax records use UTF-8 and a `path` record overrides the ustar name and
-prefix fields, which is the standard way to store non-ASCII filenames. The extracted file is
-`日本語/café.txt`. A reader that decodes the pax record using a different character set, such as
-Latin-1, extracts the file under a mangled name.
+In POSIX, pax records use UTF-8 and a `path` record overrides the ustar name and prefix fields,
+which is the standard way to store non-ASCII filenames. The extracted file is `日本語/café.txt`. A
+reader that decodes the pax record using a different character set, such as Latin-1, extracts the
+file under a mangled name.
 
 Seen in: 789 of the scanned tarballs have non-ASCII names, either in a pax `path` or in the ustar
 name field.

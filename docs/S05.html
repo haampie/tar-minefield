@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a hardlink <code>h</code> to <code>f</code>, then the file <code>f</code>.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=Represents%20a%20file%20linked%20to%20another%20file%2C%20of%20any%20type%2C%20previously%20archived">POSIX</a>, the target of a hardlink is a file previously archived. Read leniently, this case is ambiguous because <code>h</code> either has nothing to link to yet, or is linked to <code>f</code> once the whole archive is read.</p>
+<p>The archive has a hardlink <code>h</code> to <code>f</code>, followed by the file <code>f</code>.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=Represents%20a%20file%20linked%20to%20another%20file%2C%20of%20any%20type%2C%20previously%20archived">POSIX</a>, a hardlink targets a previously archived file. A streaming reader has nothing to link <code>h</code> to yet, whereas one that defers hardlinks until the end of the archive links <code>h</code> to <code>f</code>.</p>
 <p><strong>Decision point:</strong> whether the target of a hardlink can be a later member.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,11 +52,10 @@
 
 A hardlink to a member that comes later.
 
-The archive has a hardlink `h` to `f`, then the file `f`.
+The archive has a hardlink `h` to `f`, followed by the file `f`.
 
-In POSIX, the target of a hardlink is a file previously archived. Read leniently, this
-case is ambiguous because `h` either has nothing to link to yet, or is linked to `f` once the whole
-archive is read.
+In POSIX, a hardlink targets a previously archived file. A streaming reader has nothing to link `h`
+to yet, whereas one that defers hardlinks until the end of the archive links `h` to `f`.
 
 Decision point: whether the target of a hardlink can be a later member.
 Seen in: none of the scanned tarballs.
@@ -310,6 +309,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

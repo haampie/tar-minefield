@@ -7,9 +7,9 @@ file `a`.
 
 A pax-aware reader parses an extended header's records and ignores its ustar name field, extracting
 only `a`. However, a legacy ustar reader, or any reader that does not recognize typeflag `x`,
-extracts the pax header as a regular file containing the raw records. Here that
-fallback writes `../tar-minefield-escaped` outside the destination directory (with a harmless text
-payload explaining what happened).
+extracts the pax header as a regular file containing the raw records. Here that fallback writes
+`../tar-minefield-escaped` outside the destination directory (with a harmless text payload
+explaining what happened).
 
 Decision point: whether an extended header's ustar name is validated like a member name.
 Seen in: not measured, as the scanner does not record the member-derived parts of an extended

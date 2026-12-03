@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a file <code>a</code>, then a hardlink <code>a</code> to <code>a</code>.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=attempting%20to%20extract%20both%20pathnames%20from%20the%20resulting%20archive%20always%20causes%20an%20error">POSIX</a>, extracting a hardlink to the same directory entry is an error. Read leniently, this case is ambiguous because the link either replaces <code>a</code>, which then has nothing to link to, or leaves it as it is.</p>
+<p>The archive has a file <code>a</code>, followed by a hardlink <code>a</code> to <code>a</code>.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=attempting%20to%20extract%20both%20pathnames%20from%20the%20resulting%20archive%20always%20causes%20an%20error">POSIX</a>, extracting a hardlink to the same directory entry is an error. A lenient reader either unlinks <code>a</code> before linking, which leaves nothing to link to, or skips the link and keeps <code>a</code>.</p>
 <p><strong>Decision point:</strong> what a link to itself does to the file.</p>
 <p><strong>Seen in:</strong> 27 tarballs, among them 18 of NVIDIA&#x27;s cuDNN binaries in Spack, and xscreensaver 6.12 and atari++ 1.85.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,15 +52,14 @@
 
 A hardlink to itself.
 
-The archive has a file `a`, then a hardlink `a` to `a`.
+The archive has a file `a`, followed by a hardlink `a` to `a`.
 
-In POSIX, extracting a hardlink to the same directory entry is an error. Read
-leniently, this case is ambiguous because the link either replaces `a`, which then has nothing to
-link to, or leaves it as it is.
+In POSIX, extracting a hardlink to the same directory entry is an error. A lenient reader either
+unlinks `a` before linking, which leaves nothing to link to, or skips the link and keeps `a`.
 
 Decision point: what a link to itself does to the file.
-Seen in: 27 tarballs, among them 18 of NVIDIA&#x27;s cuDNN binaries in Spack, and xscreensaver 6.12
-and atari++ 1.85.
+Seen in: 27 tarballs, among them 18 of NVIDIA&#x27;s cuDNN binaries in Spack, and xscreensaver 6.12 and
+atari++ 1.85.
 
 0x000000  header: regular file
           name     [  0,100)  &quot;a&quot; + 99 NUL
@@ -311,6 +310,6 @@ and atari++ 1.85.
 <p>See <a href="seen-in.html#S04">the list of these 27 tarballs</a>, with the sha256 of each and an example from it.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

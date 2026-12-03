@@ -57,11 +57,11 @@ A control character in a name, here a newline, created as it is.
 The archive has one file, `a\nb`, with a newline in its name.
 
 Any byte except `/` and NUL is valid in a Unix filename, including control characters
-(`[\x01-\x1f\x7f]`). POSIX encourages treating a newline in a filename as an error,
-yet every reader parses the name identically. The hazard lies in downstream tools: a newline makes
-one filename look like two (`a` and `b`) in line-oriented manifests, scripts, or piped `ls` output,
-while carriage returns or escape sequences can spoof terminal output. A strict parser may reject
-control characters in names; the default policy tolerates them.
+(`[\x01-\x1f\x7f]`). POSIX encourages treating a newline in a filename as an error, yet every reader
+parses the name identically. The hazard lies in downstream tools: a newline makes one filename look
+like two (`a` and `b`) in line-oriented manifests, scripts, or piped `ls` output, while carriage
+returns or escape sequences can spoof terminal output. A strict parser may reject control characters
+in names; the default policy tolerates them.
 
 Seen in: gocryptfs 2.5.1 and deja-vu 0.4, with newlines, and cdrtools 3.02a09, wgrib2 3.6.0 and
 apktool 2.6.0, with ESC and DEL.
@@ -265,6 +265,6 @@ apktool 2.6.0, with ESC and DEL.
 <p>See <a href="seen-in.html#N15">a sample of these 11 tarballs</a>, with the sha256 of each and an example from it.</p>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

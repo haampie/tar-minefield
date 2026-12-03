@@ -39,8 +39,8 @@
 </table></dd>
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
-<p>The archive has a file <code>a</code>, whose size field is <code>00000000090</code>, then an empty file <code>smuggled</code>.</p>
-<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a>, numeric fields are octal numbers filled with leading zeros, and 9 is not an octal digit. Read leniently, this case is ambiguous because the size is either 0, if the number ends before the 9 (and the next block is the header of <code>smuggled</code>), or 72, which is 9 × 8, if the 9 is taken as a digit (and the next block is the data of <code>a</code>).</p>
+<p>The archive has a file <code>a</code> with <code>00000000090</code> in its size field, followed by an empty file <code>smuggled</code>.</p>
+<p>In <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_13_06:~:text=All%20other%20fields%20are%20leading%20zero%2Dfilled%20octal%20numbers">POSIX</a>, numeric fields are leading-zero-filled octal numbers, and 9 is not an octal digit. If a lenient reader stops before the 9, the size is 0 and the next block is <code>smuggled</code>&#x27;s header; if it treats 9 as a digit, the size is 72 (9 × 8) and the next block is <code>a</code>&#x27;s data.</p>
 <p><strong>Decision point:</strong> how a numeric field with a digit that is not octal is read.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -52,12 +52,12 @@
 
 A size with the digit 9, which is not octal.
 
-The archive has a file `a`, whose size field is `00000000090`, then an empty file `smuggled`.
+The archive has a file `a` with `00000000090` in its size field, followed by an empty file
+`smuggled`.
 
-In POSIX, numeric fields are octal numbers filled with leading zeros, and 9 is not an
-octal digit. Read leniently, this case is ambiguous because the size is either 0, if the number ends
-before the 9 (and the next block is the header of `smuggled`), or 72, which is 9 × 8, if the 9 is
-taken as a digit (and the next block is the data of `a`).
+In POSIX, numeric fields are leading-zero-filled octal numbers, and 9 is not an octal digit. If a
+lenient reader stops before the 9, the size is 0 and the next block is `smuggled`&#x27;s header; if it
+treats 9 as a digit, the size is 72 (9 × 8) and the next block is `a`&#x27;s data.
 
 Decision point: how a numeric field with a digit that is not octal is read.
 Seen in: none of the scanned tarballs.
@@ -276,6 +276,6 @@ Seen in: none of the scanned tarballs.
 
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

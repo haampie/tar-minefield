@@ -58,11 +58,11 @@ A name with two consecutive slashes: `a//b`.
 
 The archive has one file, `a//b`.
 
-POSIX creates extracted files by pathname resolution, which treats multiple
-consecutive slashes as a single slash, resolving `a//b` to `a/b`. A reader that splits
-paths on every slash sees an empty path component between the slashes and fails to create it, while
-one that compares member names as raw strings fails to recognize `a//b` and `a/b` as the same path.
-The default policy tolerates `a//b`, and treats `a//b` and `a/b` in the same archive as duplicates.
+POSIX creates extracted files by pathname resolution, which treats multiple consecutive slashes as a
+single slash, resolving `a//b` to `a/b`. A reader that splits paths on every slash sees an empty
+path component between the slashes and fails to create it, while one that compares member names as
+raw strings fails to recognize `a//b` and `a/b` as the same path. The default policy tolerates
+`a//b`, and treats `a//b` and `a/b` in the same archive as duplicates.
 
 Decision point: whether consecutive slashes in a member name are collapsed.
 Seen in: 2 of the scanned tarballs: shapemapper 2.1.5, and a binary distribution of GHC 9.0.2.
@@ -271,6 +271,6 @@ See also: N06, the name `./a`, and N50, a name with a `.` component.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

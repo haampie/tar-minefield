@@ -61,10 +61,10 @@ A symlink target with `..` after a symlink component: `s/../x`.
 The archive has the directories `d/` and `d/sub/`, a file `d/x`, a symlink `s` to `d/sub`, and a
 symlink `t` to `s/../x`.
 
-A symlink&#x27;s target is stored verbatim as a string, so `t` must be created with the
-target `s/../x`. When the OS follows `t`, it resolves `s` to `d/sub` before applying `..`, reaching
-`d/x`. A reader that lexically collapses `s/..` before creating the symlink changes the target to
-`x`, a path that does not exist. Both targets stay inside the destination directory.
+A symlink&#x27;s target is stored verbatim as a string, so `t` must be created with the target `s/../x`.
+When the OS follows `t`, it resolves `s` to `d/sub` before applying `..`, reaching `d/x`. A reader
+that lexically collapses `s/..` before creating the symlink changes the target to `x`, a path that
+does not exist. Both targets stay inside the destination directory.
 
 Seen in: not measured, as the scanner does not record symlink targets.
 See also: N35, a symlink whose target escapes the destination.
@@ -462,6 +462,6 @@ See also: N35, a symlink whose target escapes the destination.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

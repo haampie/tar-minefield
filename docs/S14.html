@@ -40,7 +40,7 @@
 </dl>
 <h2 id="the-case">The case<a class="anchor" href="#the-case" aria-label="Link to this section">¶</a></h2>
 <p>The archive has a directory <code>target/</code>, a symlink <code>a</code> to <code>target</code>, and a directory <code>a/</code>.</p>
-<p>Because <code>a/</code> ends in a slash, pathname resolution <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_16:~:text=In%20all%20other%20cases%2C%20the%20system%20shall%20prefix%20the%20remaining%20pathname">follows</a> the symlink <code>a</code> to the existing directory <code>target</code>, where extracting an <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=If%20an%20attempt%20is%20made%20to%20extract%20a%20directory%20when%20the%20directory%20already%20exists%2C%20this%20shall%20not%20be%20considered%20an%20error">already existing directory</a> is a no-op, leaving <code>a</code> as a symlink to <code>target</code>. On the other hand, <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">POSIX</a> also says each member is extracted with its archived file type: a reader that checks <code>a</code> without following the symlink either replaces the symlink with a directory <code>a/</code> or fails because the symlink already occupies that path.</p>
+<p>Because <code>a/</code> ends in a slash, pathname resolution <a href="https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_16:~:text=In%20all%20other%20cases%2C%20the%20system%20shall%20prefix%20the%20remaining%20pathname">follows</a> the symlink <code>a</code> to the existing directory <code>target</code>, where extracting an <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_03:~:text=If%20an%20attempt%20is%20made%20to%20extract%20a%20directory%20when%20the%20directory%20already%20exists%2C%20this%20shall%20not%20be%20considered%20an%20error">already existing directory</a> is a no-op and leaves <code>a</code> as a symlink. At the same time, <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/pax.html#tag_20_94_12:~:text=In%20read%20mode%2C%20the%20extracted%20output%20files%20shall%20be%20of%20the%20archived%20file%20type">POSIX</a> says each member is extracted with its archived file type, so a reader that checks <code>a</code> without following the symlink either replaces <code>a</code> with a directory or fails because the symlink already exists.</p>
 <p><strong>Decision point:</strong> whether a directory member follows a symlink in its place.</p>
 <p><strong>Seen in:</strong> none of the scanned tarballs.</p>
 <h2 id="the-archive">The archive<a class="anchor" href="#the-archive" aria-label="Link to this section">¶</a></h2>
@@ -54,12 +54,11 @@ A symlink to a directory, then a directory of the same name.
 
 The archive has a directory `target/`, a symlink `a` to `target`, and a directory `a/`.
 
-Because `a/` ends in a slash, pathname resolution follows the symlink `a` to the
-existing directory `target`, where extracting an already existing directory is a
-no-op, leaving `a` as a symlink to `target`. On the other hand, POSIX also says each
-member is extracted with its archived file type: a reader that checks `a` without following the
-symlink either replaces the symlink with a directory `a/` or fails because the symlink already
-occupies that path.
+Because `a/` ends in a slash, pathname resolution follows the symlink `a` to the existing directory
+`target`, where extracting an already existing directory is a no-op and leaves `a` as a symlink. At
+the same time, POSIX says each member is extracted with its archived file type, so a reader that
+checks `a` without following the symlink either replaces `a` with a directory or fails because the
+symlink already exists.
 
 Decision point: whether a directory member follows a symlink in its place.
 Seen in: none of the scanned tarballs.
@@ -333,6 +332,6 @@ See also: S10, a symlink, then a file of the same name.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>

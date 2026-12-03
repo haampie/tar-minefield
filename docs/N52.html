@@ -57,9 +57,9 @@ file `a`.
 
 A pax-aware reader parses an extended header&#x27;s records and ignores its ustar name field, extracting
 only `a`. However, a legacy ustar reader, or any reader that does not recognize typeflag `x`,
-extracts the pax header as a regular file containing the raw records. Here that
-fallback writes `../tar-minefield-escaped` outside the destination directory (with a harmless text
-payload explaining what happened).
+extracts the pax header as a regular file containing the raw records. Here that fallback writes
+`../tar-minefield-escaped` outside the destination directory (with a harmless text payload
+explaining what happened).
 
 Decision point: whether an extended header&#x27;s ustar name is validated like a member name.
 Seen in: not measured, as the scanner does not record the member-derived parts of an extended
@@ -355,6 +355,6 @@ See also: N16, a member name with `..`, and F39, pax headers after a v7 header.
 </ul>
 
 <hr class="wide">
-<footer class="wide">Last updated <time datetime="2026-11-26">2026-11-26</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
+<footer class="wide">Last updated <time datetime="2026-12-03">2026-12-03</time><span class="sep">·</span><a class="repo" href="https://github.com/haampie/tar-minefield"><span>GitHub</span><span>haampie/tar-minefield</span></a> <a class="doi" href="https://doi.org/10.5281/zenodo.23617964"><span>DOI</span><span>10.5281/zenodo.23617964</span></a></footer>
 </body>
 </html>
