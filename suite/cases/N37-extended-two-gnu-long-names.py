@@ -1,11 +1,11 @@
 """Two GNU long names for one member: the first, the last, or the header's?
 
-The archive has two GNU long name headers, with `first` and `second`, then the member, whose header has GNU's magic and the name `header-name`.
+The archive has two GNU long name headers (`first` and `second`), followed by a file with GNU magic and `header-name` in its ustar name field.
 
-GNU's format does not say what two long names for one member mean.
-In POSIX, the typeflags `A` to `Z` are reserved for [custom implementations][custom-type], and a reader that does not recognize one extracts that header [as a regular file][unknown-type].
-This case is ambiguous because a reader that knows GNU long names extracts the member either as `first` or as `second`.
-A reader that discards both long names extracts `header-name`, and one that applies each long name to the next header extracts a file `first` that contains `second`, then `header-name`.
+GNU's format does not define what two consecutive long name headers mean.
+In POSIX, typeflags `A` to `Z` are reserved for [custom implementations][custom-type], and members of an unrecognized typeflag are extracted [as regular files][unknown-type].
+Readers that support GNU long names may extract the file as `first`, `second`, or `header-name` (discarding both).
+A reader that applies the first long name to the second header instead extracts a file `first` containing `second`, followed by `header-name`.
 
 Decision point: which of two GNU long names applies.
 Seen in: none of the scanned tarballs.

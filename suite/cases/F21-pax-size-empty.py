@@ -2,9 +2,9 @@
 
 The archive has a file `a` with size 512 in its ustar header and an empty `size=` record in its pax header, followed by an empty file `smuggled`.
 
-Under [POSIX][empty-value], an empty pax value deletes the corresponding attribute, including the ustar field, which is then [ignored][corresponding]—leaving `a` with no size at all.
-On the other hand, the POSIX precedence rules say to [assign][x-assigned] the pax value or [fall back to the ustar header][header-fallback] (512).
-Depending on how a reader resolves `size=`, it either rejects `a` for having no size, treats the empty string as 0 and extracts `smuggled`, or falls back to the ustar size of 512 and consumes `smuggled`'s header as `a`'s data.
+In [POSIX][empty-value], an empty pax value deletes the corresponding attribute, including the ustar field, which is then [ignored][corresponding].
+That leaves `a` with no size at all, while under POSIX's precedence rules the attribute is [assigned][x-assigned] the pax value or [determined from the ustar header][header-fallback] (512).
+A reader may reject `a` for having no size, treat the empty string as 0 and extract `smuggled`, or fall back to 512 and consume `smuggled`'s header as `a`'s data.
 
 Decision point: what an empty pax size means: no size, a size of 0, or the header's size.
 Seen in: none of the scanned tarballs.

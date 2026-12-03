@@ -2,9 +2,9 @@
 
 The archive has one file, `a`, with the byte `0xe9` in its `uname` field and a checksum computed as the signed sum of the header bytes.
 
-In [POSIX][checksum], the checksum is the sum of the header bytes treated as unsigned values, whereas some old tars summed them as signed bytes.
+In [POSIX][checksum], the checksum is the sum of the header bytes treated as unsigned values, while some old tars summed them as signed bytes.
 Because the header contains a byte over 127, the two sums differ and the checksum matches only the signed total.
-A reader that accepts the signed sum extracts `a`, whereas one that requires an unsigned sum rejects the header and either stops or skips ahead to the next header.
+A reader that accepts a signed sum extracts `a`; one that requires an unsigned sum rejects the header and either stops or skips ahead to the next header.
 
 Decision point: whether a signed checksum makes a header valid.
 Seen in: none of the scanned tarballs.

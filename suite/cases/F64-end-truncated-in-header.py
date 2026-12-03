@@ -3,8 +3,7 @@
 The archive has a file `a`, followed by the first 300 bytes of a header for a file `b`, where the archive ends.
 
 Every POSIX header is a [512-byte block][block-512], so this archive is truncated.
-Most readers report an error on the partial block.
-A reader that treats a short read as the end of the archive stops after extracting `a`, while one that parses the 300 available bytes as a header extracts both `a` and an empty `b`.
+A reader that treats the short read as the end of the archive stops after extracting `a`, while one that parses the 300 available bytes as a header extracts both `a` and an empty `b`.
 
 Decision point: whether a truncated header at the end of an archive is treated as EOF.
 Seen in: none of the scanned tarballs.

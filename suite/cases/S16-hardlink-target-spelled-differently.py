@@ -1,10 +1,10 @@
 """A hardlink to `./a`, where the member is named `a`.
 
-The archive has a file `a`, then a hardlink `h` whose target is `./a`.
+The archive has a file `a`, followed by a hardlink `h` whose target is `./a`.
 
-In POSIX, a hardlink represents a file linked to another file [previously archived][hardlink], and its target is in the [linkname][linkname] field.
-POSIX does not say whether the target should be literally the name of an earlier member, or whether it can also be an equivalent path.
-This case is ambiguous because `./a` is either a path to the file `a` or the name of no member, so that `h` is either a link to `a` or an error.
+In POSIX, a hardlink links to a [previously archived][hardlink] file named in its [linkname][linkname] field.
+POSIX does not specify whether the target must match an earlier member's literal name or can be an equivalent path.
+A reader that resolves `./a` as a path links `h` to `a`, while one that matches member names literally finds no target and fails.
 
 Decision point: whether the target of a hardlink is a path or the name of a member.
 Seen in: none of the scanned tarballs.

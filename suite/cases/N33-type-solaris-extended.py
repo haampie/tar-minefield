@@ -1,11 +1,10 @@
 """A Solaris extended header, typeflag `X`: a pax header, or a file?
 
-The archive has a header of typeflag `X` named `PaxHeader` containing the pax record `path=from-x`, followed by a file whose ustar header gives the name `from-header`.
+The archive has a Solaris extended header (typeflag `X`) named `PaxHeader` containing `path=from-x`, followed by a file whose ustar header gives the name `from-header`.
 
 Solaris tar writes extended headers with typeflag `X` instead of POSIX's `x`.
-Under POSIX, typeflags `A` to `Z` are reserved for [custom implementations][custom-type], and a reader that does not recognize one extracts it [as a regular file][unknown-type].
-A reader that treats `X` as a pax extended header extracts the file as `from-x`.
-A reader that treats `X` as an unknown regular file extracts `PaxHeader` containing the record, followed by `from-header`, while one that skips unknown typeflags extracts `from-header` alone.
+In POSIX, typeflags `A` to `Z` are reserved for [custom implementations][custom-type], and members of an unrecognized typeflag are extracted [as regular files][unknown-type].
+A reader that treats `X` as a pax header extracts `from-x`; one that extracts `X` as an unknown regular file creates `PaxHeader` followed by `from-header`; one that skips unknown typeflags extracts `from-header` alone.
 
 Decision point: whether typeflag `X` is an extended header.
 Seen in: none of the scanned tarballs.

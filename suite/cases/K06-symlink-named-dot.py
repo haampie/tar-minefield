@@ -2,10 +2,9 @@
 
 The archive has a directory `d`, a symlink `.` to `d`, and a file `f`.
 
-The special filename [dot][dot] refers to the directory that it is in, so in [POSIX][resolution] a member `.` is the destination directory itself.
+The special filename [dot][dot] refers to the directory it is in, so in [POSIX][resolution] a member `.` is the destination directory itself.
 Creating a symlink at an [existing path][symlink-exists] fails and is an [error][cannot-create].
-A reader that normalizes `.` to the root and skips it extracts `d` and `f`.
-A reader that sanitizes reserved names creates the symlink under a substitute name such as `_`, while others report an error.
+Normalizing `.` to the root and skipping it extracts `d` and `f`, whereas sanitizing reserved names creates the symlink under a substitute name such as `_`.
 
 Decision point: whether a link may have the name `.`.
 Seen in: not measured, as the scans did not record the kind of a member `.`: 64 of the scanned tarballs have a member `.` or `./`.

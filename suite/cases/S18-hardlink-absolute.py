@@ -1,10 +1,9 @@
 """A hardlink to `/etc/passwd`, in an archive with a member `etc/passwd`.
 
-The archive has a directory `etc`, a file `etc/passwd`, then a hardlink `l` to `/etc/passwd`.
+The archive has a directory `etc`, a file `etc/passwd`, and a hardlink `l` to `/etc/passwd`.
 
-A [hardlink][hardlink] is a link to a file archived before it, but here its target is an [absolute pathname][absolute], which is not the name of any member.
-Some readers may normalize the target as they normalize names, so that `/etc/passwd` is incorrectly taken for the member `etc/passwd`.
-This case is ambiguous because `l` is either a link to that member, or to the file `/etc/passwd` outside the destination.
+A [hardlink][hardlink] links to a previously archived file, but here its target is an [absolute pathname][absolute], which is not the name of any member.
+Normalizing the target by stripping its leading slash links `l` to the extracted `etc/passwd`, whereas following it literally links `l` to `/etc/passwd` outside the destination.
 
 Decision point: whether a hardlink may have an absolute target.
 Seen in: not measured, as earlier versions of the scanner dropped the leading slash of the targets of hardlinks: 28 of the scanned tarballs have a hardlink whose target may be absolute.

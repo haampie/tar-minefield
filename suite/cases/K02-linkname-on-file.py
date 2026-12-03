@@ -1,10 +1,10 @@
 """A regular file with a link target.
 
-The archive has one regular file, `a`, of typeflag `0`, with the linkname `target`.
+The archive has one regular file `a` (typeflag `0`) with `target` in its linkname field.
 
-[POSIX][linkname] gives a linkname meaning only for links, and a member is extracted as a file of its [own type][file-type], so the member is a file.
-This case is ambiguous only to a reader that goes by the linkname, and makes a link to `target`.
-The default policy tolerates it, as the readers that accept it ignore the linkname and extract the same regular file.
+In [POSIX][linkname], linkname has meaning only for links, and a member is extracted with its [archived file type][file-type], so `a` is a regular file.
+A reader that infers the kind from the presence of a linkname would create a link to `target` instead.
+The default policy tolerates it, as readers that accept it ignore the linkname and extract the same regular file.
 
 Decision point: whether a linkname makes a member a link.
 Seen in: bgen 1.1.7.
