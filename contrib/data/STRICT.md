@@ -49,18 +49,18 @@ Fixed: the median mtime is one that a producer writes in place of the real one, 
 
 ## What each policy rejects
 
-**The default policy rejects 168 of 82,586 release tarballs (0.20%); rejecting every criterion would reject 1431 (1.73%).** The criterion that rejects the most tarballs on its own is `tree.duplicate.file-file` of the default policy, and `number.*.leading-space` of every criterion.
+**The default policy rejects 81 of 82,586 release tarballs (0.10%); rejecting every criterion would reject 1431 (1.73%).** The criterion that rejects the most tarballs on its own is `pax.size-on-dir` of the default policy, and `number.*.leading-space` of every criterion.
 
 | ecosystem | tarballs | GB | rejected: every criterion | rejected: default policy |
 |---|---:|---:|---:|---:|
 | crates | 5,000 | 0.8 | 0 (0.00%) | 0 (0.00%) |
-| guix | 10,168 | 76.5 | 354 (3.48%) | 28 (0.28%) |
+| guix | 10,168 | 76.5 | 354 (3.48%) | 11 (0.11%) |
 | live-bootstrap | 171 | 1.1 | 8 (4.68%) | 0 (0.00%) |
-| nix | 18,990 | 77.7 | 682 (3.59%) | 74 (0.39%) |
-| pypi | 10,000 | 7.9 | 44 (0.44%) | 17 (0.17%) |
-| rubygems | 5,000 | 1.0 | 22 (0.44%) | 6 (0.12%) |
-| spack | 37,553 | 1,080.9 | 551 (1.47%) | 58 (0.15%) |
-| **all, distinct** | 82,586 | 1,225.4 | 1,431 (1.73%) | 168 (0.20%) |
+| nix | 18,990 | 77.7 | 682 (3.59%) | 15 (0.08%) |
+| pypi | 10,000 | 7.9 | 44 (0.44%) | 14 (0.14%) |
+| rubygems | 5,000 | 1.0 | 22 (0.44%) | 2 (0.04%) |
+| spack | 37,553 | 1,080.9 | 551 (1.47%) | 41 (0.11%) |
+| **all, distinct** | 82,586 | 1,225.4 | 1,431 (1.73%) | 81 (0.10%) |
 
 ## The default policy
 
@@ -90,6 +90,7 @@ The strict criteria that the default policy lets through, and how; it rejects al
 | `pax*.value-not-utf8.comment` | accept | a comment is ignored, so a reader need not decode it to check its encoding | 0 |
 | `pax.newline-in-value.SCHILY.xattr.*` | accept | xattrs are not extracted | 12 |
 | `pax.newline-in-value.LIBARCHIVE.xattr.*` | accept | xattrs are not extracted | 0 |
+| `tree.duplicate.file-file` | accept | later copies overwrite earlier ones | 87 |
 
 ## Criteria
 
@@ -126,7 +127,7 @@ Tarballs that each criterion rejects, per ecosystem. Default: what the default p
 | kind | `name.trailing-slash-on-file`: a regular file named like a directory, `a/` | reject | 0 | 1 (0.01%) | 0 | 4 (0.02%) | 0 | 1 (0.02%) | 2 (0.01%) | 1 | tcp_wrappers_7.6, sendmail.8.18.2, unclutter@8 |
 | kind | `linkname.on-dir`: a link target on a member that is not a link | reject | 0 | 0 | 0 | 0 | 0 | 0 | 1 (0.00%) | 0 | bgen@1.1.7 |
 | kind | `linkname.on-file`: a link target on a member that is not a link | accept | 0 | 0 | 0 | 0 | 0 | 0 | 1 (0.00%) | 0 | bgen@1.1.7 |
-| order and state | `tree.duplicate.file-file`: the same file twice | reject | 0 | 17 (0.17%) | 0 | 59 (0.31%) | 3 (0.03%) | 4 (0.08%) | 17 (0.05%) | 80 | string-conversions@0.4.0.1, notmuch@0.40, multipart@0.2.1 |
+| order and state | `tree.duplicate.file-file`: the same file twice | accept | 0 | 17 (0.17%) | 0 | 59 (0.31%) | 3 (0.03%) | 4 (0.08%) | 17 (0.05%) | 80 | string-conversions@0.4.0.1, notmuch@0.40, multipart@0.2.1 |
 | order and state | `hardlink.to-itself`: a hardlink to itself | reject | 0 | 2 (0.02%) | 0 | 1 (0.01%) | 0 | 0 | 24 (0.06%) | 0 | xscreensaver@6.12, ghc@7.8.4-x86_64-unknown-linux-deb7, atari++_1.85 |
 | order and state | `tree.duplicate.file-hardlink`: one path as two members | reject | 0 | 2 (0.02%) | 0 | 1 (0.01%) | 0 | 0 | 24 (0.06%) | 0 | xscreensaver@6.12, ghc@7.8.4-x86_64-unknown-linux-deb7, atari++_1.85 |
 | order and state | `tree.under-file`: a member under a file | reject | 0 | 1 (0.01%) | 0 | 3 (0.02%) | 0 | 0 | 2 (0.01%) | 0 | tcp_wrappers_7.6, sendmail.8.18.2, unclutter@8 |
@@ -136,7 +137,7 @@ Other criteria reject no tarball here. That is no proof that they cost nothing: 
 
 ## Not measured
 
-Of the 82,586 tarballs, 62,536 were scanned by `25bfa32e6e71`, a version of `tarscan.py` that did not report `pax.empty-value.*`, `pax-global.empty-value.*`, `pax.value-not-utf8.*`, `pax-global.value-not-utf8.*`, `pax.size-leading-zero`, `pax.size-too-large`, `extended.gnu-long-and-pax`, `number.*.base256-too-large`, `format.pax-after-v7`, `linkname.not-utf8`, `name.dot-on-*`, `hardlink.absolute`, `type.fifo`, `type.chardev`, `type.blockdev`, `end.unpadded`, `pax.mode`, `pax.acl`, `pax.size-repeated`, `pax-global.size-repeated`, `pax.nul-in-key`, `pax-global.nul-in-key`, `number.chksum.leading-nul`, `number.chksum.gap-in-digits`, `number.chksum.invalid-character`, `extended.name-dotdot`, `name.trailing-dot-on-*`, `hardlink.target-trailing-slash`, `hardlink.mode-differs`, `tree.duplicate.dir-file`, `tree.duplicate.dir-hardlink`, `tree.duplicate.dir-symlink`, `tree.duplicate.dir-chardev`, `tree.duplicate.dir-blockdev`, `tree.duplicate.dir-fifo`; 19,972 were scanned by `7078a34ab512`, a version of `tarscan.py` that did not report `format.pax-after-v7`, `linkname.not-utf8`, `name.dot-on-*`, `hardlink.absolute`, `type.fifo`, `type.chardev`, `type.blockdev`, `end.unpadded`, `pax.mode`, `pax.acl`, `pax.size-repeated`, `pax-global.size-repeated`, `pax.nul-in-key`, `pax-global.nul-in-key`, `number.chksum.leading-nul`, `number.chksum.gap-in-digits`, `number.chksum.invalid-character`, `extended.name-dotdot`, `name.trailing-dot-on-*`, `hardlink.target-trailing-slash`, `hardlink.mode-differs`, `tree.duplicate.dir-file`, `tree.duplicate.dir-hardlink`, `tree.duplicate.dir-symlink`, `tree.duplicate.dir-chardev`, `tree.duplicate.dir-blockdev`, `tree.duplicate.dir-fifo`; 78 were scanned by `5b9b83abac66`, a version of `tarscan.py` that did not report `format.pax-after-v7`, `linkname.not-utf8`, `name.dot-on-*`, `hardlink.absolute`, `type.fifo`, `type.chardev`, `type.blockdev`, `end.unpadded`, `pax.mode`, `pax.acl`, `pax.size-repeated`, `pax-global.size-repeated`, `pax.nul-in-key`, `pax-global.nul-in-key`, `number.chksum.leading-nul`, `number.chksum.gap-in-digits`, `number.chksum.invalid-character`, `extended.name-dotdot`, `name.trailing-dot-on-*`, `hardlink.target-trailing-slash`, `hardlink.mode-differs`, `tree.duplicate.dir-file`, `tree.duplicate.dir-hardlink`, `tree.duplicate.dir-symlink`, `tree.duplicate.dir-chardev`, `tree.duplicate.dir-blockdev`, `tree.duplicate.dir-fifo`; the other 0 were scanned by a later version. What the earlier versions did record rules out most of these features: a tarball without a pax `size` does not have a pax size with a leading zero. `UNREPORTED` in `contrib/scanner/strict.py` says how, for each version.
+Of the 82,586 tarballs, 62,536 were scanned by `25bfa32e6e71`, a version of `tarscan.py` that did not report `pax.empty-value.*`, `pax-global.empty-value.*`, `pax.value-not-utf8.*`, `pax-global.value-not-utf8.*`, `pax.size-leading-zero`, `pax.size-too-large`, `extended.gnu-long-and-pax`, `number.*.base256-too-large`, `format.pax-after-v7`, `linkname.not-utf8`, `name.dot-on-*`, `hardlink.absolute`, `type.fifo`, `type.chardev`, `type.blockdev`, `end.unpadded`, `pax.mode`, `pax.acl`, `pax.size-repeated`, `pax-global.size-repeated`, `pax.nul-in-key`, `pax-global.nul-in-key`, `number.chksum.leading-nul`, `number.chksum.gap-in-digits`, `number.chksum.invalid-character`, `extended.name-dotdot`, `name.trailing-dot-on-*`, `hardlink.target-trailing-slash`, `hardlink.mode-differs`, `hardlink.target-overwritten`, `tree.duplicate.dir-file`, `tree.duplicate.dir-hardlink`, `tree.duplicate.dir-symlink`, `tree.duplicate.dir-chardev`, `tree.duplicate.dir-blockdev`, `tree.duplicate.dir-fifo`; 19,972 were scanned by `7078a34ab512`, a version of `tarscan.py` that did not report `format.pax-after-v7`, `linkname.not-utf8`, `name.dot-on-*`, `hardlink.absolute`, `type.fifo`, `type.chardev`, `type.blockdev`, `end.unpadded`, `pax.mode`, `pax.acl`, `pax.size-repeated`, `pax-global.size-repeated`, `pax.nul-in-key`, `pax-global.nul-in-key`, `number.chksum.leading-nul`, `number.chksum.gap-in-digits`, `number.chksum.invalid-character`, `extended.name-dotdot`, `name.trailing-dot-on-*`, `hardlink.target-trailing-slash`, `hardlink.mode-differs`, `hardlink.target-overwritten`, `tree.duplicate.dir-file`, `tree.duplicate.dir-hardlink`, `tree.duplicate.dir-symlink`, `tree.duplicate.dir-chardev`, `tree.duplicate.dir-blockdev`, `tree.duplicate.dir-fifo`; 78 were scanned by `5b9b83abac66`, a version of `tarscan.py` that did not report `format.pax-after-v7`, `linkname.not-utf8`, `name.dot-on-*`, `hardlink.absolute`, `type.fifo`, `type.chardev`, `type.blockdev`, `end.unpadded`, `pax.mode`, `pax.acl`, `pax.size-repeated`, `pax-global.size-repeated`, `pax.nul-in-key`, `pax-global.nul-in-key`, `number.chksum.leading-nul`, `number.chksum.gap-in-digits`, `number.chksum.invalid-character`, `extended.name-dotdot`, `name.trailing-dot-on-*`, `hardlink.target-trailing-slash`, `hardlink.mode-differs`, `hardlink.target-overwritten`, `tree.duplicate.dir-file`, `tree.duplicate.dir-hardlink`, `tree.duplicate.dir-symlink`, `tree.duplicate.dir-chardev`, `tree.duplicate.dir-blockdev`, `tree.duplicate.dir-fifo`; the other 0 were scanned by a later version. What the earlier versions did record rules out most of these features: a tarball without a pax `size` does not have a pax size with a leading zero. `UNREPORTED` in `contrib/scanner/strict.py` says how, for each version.
 
 It does not rule out all strict criteria. These are not measured in some tarballs, which they may reject, more than the tables above say:
 
@@ -146,19 +147,19 @@ It does not rule out all strict criteria. These are not measured in some tarball
 | `linkname.not-utf8` | 5,051 |
 | `tree.duplicate.dir-symlink` | 4,850 |
 | `extended.name-dotdot` | 1,003 |
-| `hardlink.mode-differs` | 233 |
 | `tree.duplicate.dir-hardlink` | 233 |
+| `hardlink.mode-differs` | 233 |
 | `name.dot-on-*` | 67 |
 | `pax.acl` | 45 |
 | `hardlink.absolute` | 28 |
 | `end.unpadded` | 22 |
 | `name.trailing-dot-on-*` | 10 |
-| `pax.nul-in-key` | 9 |
 | `pax.mode` | 9 |
+| `pax.nul-in-key` | 9 |
 | `number.*.invalid-character` | 7 |
 | `hardlink.target-trailing-slash` | 2 |
-| `type.fifo` | 1 |
 | `tree.duplicate.dir-fifo` | 1 |
+| `type.fifo` | 1 |
 
 It does not rule out these allowed features, in fields outside the tree, which the table below counts only where they were reported: `pax.value-not-utf8.mtime` in 10,787, `pax.value-not-utf8.atime` in 703, `pax.value-not-utf8.ctime` in 687, `number.uid.base256-too-large` in 143, `number.gid.base256-too-large` in 136, `pax.value-not-utf8.uid` in 100, `pax.value-not-utf8.gid` in 67.
 

@@ -1,8 +1,17 @@
 {
  "id": "S07",
- "verdict": "reject",
- "description": "The same file twice, with different contents: the first copy, or the last?",
+ "verdict": "tolerate",
+ "description": "The same file twice, with different contents: the last copy overwrites the first.",
  "features": [
   "tree.duplicate.file-file"
+ ],
+ "tree": [
+  {
+   "path": "a",
+   "kind": "file",
+   "executable": false,
+   "size": 5,
+   "sha256": "761d1fb145ca8c7130231412276df60f34dd34554c4d174b973a45e3222475a9"
+  }
  ]
 }

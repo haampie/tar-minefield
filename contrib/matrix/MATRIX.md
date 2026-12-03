@@ -100,6 +100,8 @@ extracted by every implementation.
 | [N35](https://stoppels.ch/tar/N35.html) symlink-escapes | ➕ | ➕ | ➕ | ➖ | ➖ | ➕ | ➕ | ❌A | ➖ | ➖ | ❌B | ➖ | ❌B | ➕ | ➕ | ➕ | ➖ | ➖ | ➕ | ➖ | ➖ | ➕ | ➕ | ➕ | ➕ |
 | [N49](https://stoppels.ch/tar/N49.html) name-double-slash | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ❌A | ❌A |
 | [N50](https://stoppels.ch/tar/N50.html) name-dot-component | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➖ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ |
+| [S07](https://stoppels.ch/tar/S07.html) tree-duplicate-file-differs | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➖ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➖ | ➕ | ➕ |
+| [S09](https://stoppels.ch/tar/S09.html) tree-duplicate-file-identical | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➖ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➖ | ➕ | ➕ |
 | [S16](https://stoppels.ch/tar/S16.html) hardlink-target-spelled-differently | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ➕ | ❌A | ➕ | ➖ | ➕ | ➕ | ➕ | ➕ | ❌B | ➕ | ➕ | ➕ | ➕ | ➕ | ➖ | ❌B |
 | **to reject: framing** | | | | | | | | | | | | | | | | | | | | | | | | | |
 | [F03](https://stoppels.ch/tar/F03.html) end-lone-zero-block | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ✅ | ⚠️A | ⚠️A |
@@ -214,9 +216,7 @@ extracted by every implementation.
 | [S04](https://stoppels.ch/tar/S04.html) hardlink-to-itself | ⚠️A | ✅ | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ⚠️B | ✅ | ✅ | ⚠️C | ✅ | ⚠️C | ✅ | ✅ | ✅ | ✅ | ⚠️A | ⚠️B | ⚠️A | ⚠️A | ⚠️A | ✅ | ✅ | ⚠️A |
 | [S05](https://stoppels.ch/tar/S05.html) hardlink-to-later-member | ✅ | ✅ | ⚠️A | ⚠️A | ✅ | ✅ | ✅ | ⚠️B | ✅ | ✅ | ⚠️C | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️B | ⚠️B | ⚠️A | ⚠️A | ✅ | ✅ | ✅ | ⚠️B |
 | [S06](https://stoppels.ch/tar/S06.html) hardlink-to-symlink | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️B | ⚠️B | ⚠️B | ⚠️C | ✅ | ⚠️B | ⚠️D | ⚠️A | ⚠️D | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️C | ⚠️A | ⚠️E | ✅ | ✅ | ✅ | ✅ | ⚠️C |
-| [S07](https://stoppels.ch/tar/S07.html) tree-duplicate-file-differs | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ⚠️A |
 | [S08](https://stoppels.ch/tar/S08.html) tree-duplicate-file-dir | ⚠️A | ⚠️A | ⚠️B | ✅ | ✅ | ✅ | ✅ | ⚠️A | ⚠️A | ✅ | ✅ | ✅ | ⚠️C | ⚠️A | ✅ | ✅ | ⚠️A | ✅ | ⚠️A | ✅ | ✅ | ⚠️A | ✅ | ⚠️B | ⚠️B |
-| [S09](https://stoppels.ch/tar/S09.html) tree-duplicate-file-identical | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ⚠️A |
 | [S10](https://stoppels.ch/tar/S10.html) tree-symlink-then-file | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️B | ⚠️B | ⚠️B | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️A | ✅ | ⚠️B | ⚠️B |
 | [S11](https://stoppels.ch/tar/S11.html) tree-through-symlink | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 💥 | ⚠️A | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️B | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 💥 | 💥 |
 | [S12](https://stoppels.ch/tar/S12.html) tree-under-file | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️A | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️B | ✅ | ⚠️A | ⚠️A |
@@ -235,7 +235,7 @@ extracted by every implementation.
 | [S27](https://stoppels.ch/tar/S27.html) hardlink-through-symlink | ⚠️A | ✅ | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ⚠️B | ✅ | ⚠️A | ⚠️C | ⚠️A | ✅ | ⚠️A | ⚠️A | ⚠️A | ✅ | ⚠️B | ⚠️A | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️B |
 | [S28](https://stoppels.ch/tar/S28.html) hardlink-target-trailing-slash | ✅ | ✅ | ✅ | ✅ | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️B | ✅ | ✅ | ⚠️A | ✅ | ✅ | ⚠️A | ⚠️C | ⚠️C | ⚠️A | ✅ | ⚠️A | ✅ | ✅ | ⚠️C |
 | [S29](https://stoppels.ch/tar/S29.html) hardlink-mode-differs | ⚠️A | ⚠️A | ⚠️A | ⚠️A | ⚠️B | ⚠️B | ⚠️B | ⚠️A | ⚠️A | ⚠️B | ⚠️C | ⚠️A | ⚠️D | ⚠️B | ⚠️A | ⚠️A | ⚠️A | ⚠️E | ⚠️A | ⚠️F | ⚠️A | ⚠️F | ⚠️A | ✅ | ⚠️E |
-| **total** | ✅80 ➕21 ➖1 ⚠️86 | ✅80 ➕21 ➖1 ⚠️86 | ✅63 ➕20 ➖1 ⚠️102 ❌2 | ✅62 ➕18 ➖3 ⚠️102 ❌3 | ✅73 ➕19 ➖3 ⚠️92 ❌1 | ✅68 ➕21 ➖1 ⚠️98 | ✅65 ➕21 ➖1 ⚠️98 💥3 | ✅38 ➕18 ➖2 ⚠️124 ❌6 | ✅62 ➕18 ➖4 ⚠️100 ❌4 | ✅77 ➕18 ➖4 ⚠️88 ❌1 | ✅65 ➕19 ⚠️94 ❌10 | ✅110 ➕19 ➖3 ⚠️52 ❌4 | ✅52 ➕15 ➖4 ⚠️101 ❌16 | ✅71 ➕21 ➖1 ⚠️93 ❌2 | ✅68 ➕22 ⚠️96 ❌2 | ✅85 ➕21 ➖1 ⚠️79 ❌2 | ✅143 ➕9 ➖13 ⚠️20 ❌3 | ✅52 ➕15 ➖4 ⚠️97 ❌20 | ✅56 ➕19 ➖3 ⚠️100 ❌10 | ✅50 ➕17 ➖3 ⚠️103 ❌15 | ✅85 ➕14 ➖7 ⚠️78 ❌4 | ✅104 ➕19 ➖3 ⚠️62 | ✅163 ➕18 ➖4 ⚠️3 | ✅48 ➕12 ➖4 ⚠️84 ❌36 💥4 | ✅24 ➕12 ➖3 ⚠️108 ❌37 💥4 |
+| **total** | ✅80 ➕23 ➖1 ⚠️84 | ✅80 ➕23 ➖1 ⚠️84 | ✅63 ➕22 ➖1 ⚠️100 ❌2 | ✅62 ➕20 ➖3 ⚠️100 ❌3 | ✅73 ➕21 ➖3 ⚠️90 ❌1 | ✅68 ➕23 ➖1 ⚠️96 | ✅65 ➕23 ➖1 ⚠️96 💥3 | ✅38 ➕20 ➖2 ⚠️122 ❌6 | ✅62 ➕20 ➖4 ⚠️98 ❌4 | ✅77 ➕20 ➖4 ⚠️86 ❌1 | ✅65 ➕21 ⚠️92 ❌10 | ✅108 ➕19 ➖5 ⚠️52 ❌4 | ✅52 ➕17 ➖4 ⚠️99 ❌16 | ✅71 ➕23 ➖1 ⚠️91 ❌2 | ✅68 ➕24 ⚠️94 ❌2 | ✅85 ➕23 ➖1 ⚠️77 ❌2 | ✅143 ➕11 ➖13 ⚠️18 ❌3 | ✅52 ➕17 ➖4 ⚠️95 ❌20 | ✅56 ➕21 ➖3 ⚠️98 ❌10 | ✅50 ➕19 ➖3 ⚠️101 ❌15 | ✅85 ➕16 ➖7 ⚠️76 ❌4 | ✅104 ➕21 ➖3 ⚠️60 | ✅161 ➕18 ➖6 ⚠️3 | ✅48 ➕14 ➖4 ⚠️82 ❌36 💥4 | ✅24 ➕14 ➖3 ⚠️106 ❌37 💥4 |
 
 ## Trees
 
@@ -390,9 +390,7 @@ What the implementations that accept a case extract, where it is not the expecte
 - S04 hardlink-to-itself: A: `a` (2 B, 87428fc5); B: nothing; C: `a` (0 B, e3b0c442)
 - S05 hardlink-to-later-member: A: `f` (2 B, 092fcfbb), `h` (2 B, 092fcfbb); B: `f` (2 B, 092fcfbb); C: `f` (2 B, 092fcfbb), `h` (0 B, e3b0c442)
 - S06 hardlink-to-symlink: A: `f` (2 B, 092fcfbb), `h` → `f`, `s` → `f`; B: `f` (2 B, 092fcfbb), `h` (2 B, 092fcfbb), `s` → `f`; C: `f` (2 B, 092fcfbb), `s` → `f`; D: `f` (2 B, 092fcfbb), `h` (0 B, e3b0c442), `s` (0 B, e3b0c442); E: `f` (2 B, 092fcfbb), `h` (0 B, e3b0c442), `s` → `f`
-- S07 tree-duplicate-file-differs: A: `a` (5 B, 761d1fb1)
 - S08 tree-duplicate-file-dir: A: `a/`; B: `a` (13 B, 294e546a); C: nothing
-- S09 tree-duplicate-file-identical: A: `a` (5 B, a6328afc)
 - S10 tree-symlink-then-file: A: `a` (28 B, d5a04bbb); B: `a` → `target`, `target` (28 B, d5a04bbb)
 - S11 tree-through-symlink: A: `d/`, `d/tar-minefield-through-symlink` (89 B, 3b7f22a5); B: `d` → `..`, `tar-minefield-through-symlink` (89 B, 3b7f22a5)
 - S12 tree-under-file: A: `a` (7 B, da69f286); B: `a/`, `a/b` (13 B, 8e53e378)
